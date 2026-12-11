@@ -1,9 +1,6 @@
 {
-    "version":  "1.0.0",
-    "date":  "11 Dec 2026",
-    "files":  [
-                  "Lumora-macOS.zip",
-                  "Lumora-Windows.zip",
-                  "lumora.apk"
-              ]
+  "version": "1.0.0",
+  "date": "11 Dec 2026",
+  "files": ["Lumora-macOS.zip", "Lumora-Windows.zip", "lumora.apk"],
+  "sizesMB": {"lumora.apk": 90, "Lumora-Windows.zip": 30, "Lumora-macOS.zip": 34}
 }
