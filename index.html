@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumora · Your TV, beautifully</title>
-<meta name="description" content="Lumora is a beautiful IPTV player for Fire TV, Android TV, Android, Windows and Mac. Add your playlist and get a TV guide, movie library and series catalogue.">
+<title>Surging · Your TV, beautifully</title>
+<meta name="description" content="Surging is a beautiful IPTV player for Fire TV, Android TV, Android, Windows and Mac. Add your playlist and get a TV guide, movie library and series catalogue.">
 <meta name="theme-color" content="#05060B">
-<meta property="og:title" content="Lumora · Your TV, beautifully">
+<meta property="og:title" content="Surging · Your TV, beautifully">
 <meta property="og:description" content="A beautiful IPTV player for Fire TV, Android TV, Android, Windows and Mac.">
-<meta property="og:image" content="https://lumora.kavauralabs.com/icon.png">
+<meta property="og:image" content="https://surging.kavauralabs.com/icon.png">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,8 +37,7 @@ img{max-width:100%}
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(5,6,11,.72);border-bottom:1px solid var(--stroke)}
 nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:23px;letter-spacing:-.5px;text-decoration:none}
-.ring{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--teal),var(--violet),var(--pink),var(--teal));box-shadow:0 0 22px rgba(124,92,255,.7);display:grid;place-items:center;flex:none}
-.ring:after{content:"";width:13px;height:13px;border-radius:50%;background:var(--bg)}
+.ring{width:24px;height:26px;background:url(mark.svg) center/contain no-repeat;filter:drop-shadow(0 0 10px rgba(124,92,255,.7));flex:none}
 .links{display:flex;gap:26px;margin-left:auto}
 .links a{color:var(--dim);text-decoration:none;font-weight:600;font-size:15px}
 .links a:hover{color:var(--text)}
@@ -87,7 +86,7 @@ h1 span{background:var(--aurora);-webkit-background-clip:text;background-clip:te
 .screen{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#07080f;border:10px solid #0d0f18;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 100px -20px rgba(124,92,255,.45),0 30px 80px rgba(0,0,0,.6)}
 .stand{width:28%;height:14px;margin:0 auto;background:linear-gradient(#11131d,#07080d);border-radius:0 0 10px 10px}
 .m-top{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:3%;padding:2.6% 4%;font-size:clamp(7px,.95vw,11px);font-weight:700;color:var(--dim);background:linear-gradient(rgba(5,6,11,.85),transparent);z-index:2}
-.m-top .ring{width:1.5em;height:1.5em;box-shadow:none}.m-top .ring:after{width:.75em;height:.75em}
+.m-top .ring{width:1.4em;height:1.5em;filter:none}
 .m-top .pill{background:#fff;color:#000;padding:.35em .9em;border-radius:99px}
 .m-top .clock{margin-left:auto;color:var(--text)}
 .m-hero{position:absolute;inset:0 0 38% 0;background:
@@ -97,7 +96,7 @@ h1 span{background:var(--aurora);-webkit-background-clip:text;background-clip:te
 .m-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,6,11,.92),rgba(5,6,11,.2) 70%),linear-gradient(transparent 60%,#07080f)}
 .m-poster{position:absolute;right:7%;top:16%;width:17%;aspect-ratio:2/3;border-radius:8px;background:linear-gradient(160deg,#3EE6C8,#7C5CFF 55%,#FF5CA8);box-shadow:0 12px 30px rgba(0,0,0,.5);z-index:1}
 .m-poster:after{content:"";position:absolute;inset:18% 20% auto;height:28%;border-radius:50%;border:3px solid rgba(255,255,255,.65)}
-.m-copy{position:absolute;left:4%;top:24%;z-index:1;width:52%}
+.m-copy{position:absolute;left:4%;top:17%;z-index:1;width:52%}
 .m-copy .k{font-size:clamp(6px,.75vw,9px);font-weight:800;letter-spacing:.12em;color:var(--teal)}
 .m-copy .t{font-size:clamp(13px,2.1vw,26px);font-weight:800;line-height:1.05;margin:.25em 0}
 .m-copy .s{font-size:clamp(6px,.8vw,10px);color:var(--dim)}
@@ -203,7 +202,7 @@ footer{padding:40px 0 56px;color:var(--faint);font-size:13px;position:relative;z
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;border-top:1px solid var(--stroke);padding-top:28px}
 footer p{margin:0;max-width:640px}
 footer .logo{font-size:18px}
-footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;height:10px}
+footer .logo .ring{width:18px;height:20px}
 
 /* Reveal on scroll */
 .r{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
@@ -236,7 +235,7 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top"><span class="ring"></span>lumora</a>
+    <a class="logo" href="#top"><span class="ring"></span>surging</a>
     <div class="links">
       <a href="#features">Features</a>
       <a href="#downloads">Downloads</a>
@@ -250,16 +249,16 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
 <header id="top">
   <div class="wrap hero">
     <div>
-      <span class="eyebrow"><b>NEW</b><span id="hero-ver">Lumora 1.0 is here</span></span>
+      <span class="eyebrow"><b>NEW</b><span id="hero-ver">Surging 1.0 is here</span></span>
       <h1>Your TV,<br><span>beautifully.</span></h1>
-      <p class="lead">Lumora turns your IPTV playlist into a cinematic TV experience, with a live TV guide, a movie library and series that remember where you left off. Made for the big screen and the remote in your hand.</p>
+      <p class="lead">Surging turns your IPTV playlist into a cinematic TV experience, with a live TV guide, a movie library and series that remember where you left off. Made for the big screen and the remote in your hand.</p>
       <div class="quick">
-        <a class="q" data-os="tv" data-file="lumora.apk" href="https://github.com/adeth0/lumora-site/releases/latest/download/lumora.apk">
-          <svg><use href="#i-tv"/></svg><span><b>Fire TV &amp; Android</b><small>APK · <i data-size="lumora.apk">90 MB</i></small></span><svg class="dn"><use href="#i-down"/></svg></a>
-        <a class="q" data-os="windows" data-file="Lumora-Windows.zip" href="https://github.com/adeth0/lumora-site/releases/latest/download/Lumora-Windows.zip">
-          <svg><use href="#i-monitor"/></svg><span><b>Windows</b><small>ZIP · <i data-size="Lumora-Windows.zip">30 MB</i></small></span><svg class="dn"><use href="#i-down"/></svg></a>
-        <a class="q" data-os="mac" data-file="Lumora-macOS.zip" href="https://github.com/adeth0/lumora-site/releases/latest/download/Lumora-macOS.zip">
-          <svg><use href="#i-laptop"/></svg><span><b>Mac</b><small>ZIP · <i data-size="Lumora-macOS.zip">34 MB</i></small></span><svg class="dn"><use href="#i-down"/></svg></a>
+        <a class="q" data-os="tv" data-file="surging.apk" href="https://github.com/adeth0/surging-site/releases/latest/download/surging.apk">
+          <svg><use href="#i-tv"/></svg><span><b>Fire TV &amp; Android</b><small>APK · <i data-size="surging.apk">90 MB</i></small></span><svg class="dn"><use href="#i-down"/></svg></a>
+        <a class="q" data-os="windows" data-file="Surging-Windows.zip" href="https://github.com/adeth0/surging-site/releases/latest/download/Surging-Windows.zip">
+          <svg><use href="#i-monitor"/></svg><span><b>Windows</b><small>ZIP · <i data-size="Surging-Windows.zip">30 MB</i></small></span><svg class="dn"><use href="#i-down"/></svg></a>
+        <a class="q" data-os="mac" data-file="Surging-macOS.zip" href="https://github.com/adeth0/surging-site/releases/latest/download/Surging-macOS.zip">
+          <svg><use href="#i-laptop"/></svg><span><b>Mac</b><small>ZIP · <i data-size="Surging-macOS.zip">34 MB</i></small></span><svg class="dn"><use href="#i-down"/></svg></a>
         <a class="q" data-os="ios" href="#install" data-tab="ios">
           <svg><use href="#i-phone"/></svg><span><b>iPhone &amp; iPad</b><small>By invitation</small></span><svg class="dn"><use href="#i-guide"/></svg></a>
       </div>
@@ -267,11 +266,11 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
         <a class="btn glass" href="#features">See what it does</a>
         <a class="btn glass" href="#install">Install guide</a>
       </div>
-      <p class="version">Fire TV: open Downloader and type <span class="inl">lumora.kavauralabs.com/apk</span></p>
+      <p class="version">Fire TV: open Downloader and type <span class="inl">surging.kavauralabs.com/apk</span></p>
     </div>
 
     <div class="tv">
-      <div class="screen" role="img" aria-label="Illustration of the Lumora home screen on a TV">
+      <div class="screen" role="img" aria-label="Illustration of the Surging home screen on a TV">
         <div class="m-top"><span class="ring"></span><span class="pill">Home</span><span>TV Guide</span><span>Movies</span><span>Series</span><span class="clock" id="mclock">20:45</span></div>
         <div class="m-hero"></div>
         <div class="m-poster"></div>
@@ -303,7 +302,7 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
   <div class="wrap">
     <div class="head r">
       <div class="kicker">Downloads</div>
-      <h2>Get Lumora on every screen</h2>
+      <h2>Get Surging on every screen</h2>
       <p class="sub">Free to download. Pick your device; your playlist works the same everywhere. <span id="relinfo"></span></p>
     </div>
 
@@ -313,9 +312,9 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
         <div class="pico"><svg><use href="#i-tv"/></svg></div>
         <h3>Fire TV &amp; Android TV</h3>
         <p class="for">Fire TV Stick, Fire TV Cube, Google TV and Android TV boxes.</p>
-        <div class="meta"><span>APK</span><span data-size="lumora.apk">~90 MB</span><span>Android 7+</span></div>
+        <div class="meta"><span>APK</span><span data-size="surging.apk">~90 MB</span><span>Android 7+</span></div>
         <div class="spacer"></div>
-        <a class="btn primary" data-file="lumora.apk" href="https://github.com/adeth0/lumora-site/releases/latest/download/lumora.apk"><svg><use href="#i-down"/></svg>Download APK</a>
+        <a class="btn primary" data-file="surging.apk" href="https://github.com/adeth0/surging-site/releases/latest/download/surging.apk"><svg><use href="#i-down"/></svg>Download APK</a>
         <a class="how" href="#install" data-tab="firetv">How to install on a TV →</a>
       </div>
 
@@ -324,9 +323,9 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
         <div class="pico"><svg><use href="#i-phone"/></svg></div>
         <h3>Android phone &amp; tablet</h3>
         <p class="for">The same app, with touch controls. Works in landscape.</p>
-        <div class="meta"><span>APK</span><span data-size="lumora.apk">~90 MB</span><span>Android 7+</span></div>
+        <div class="meta"><span>APK</span><span data-size="surging.apk">~90 MB</span><span>Android 7+</span></div>
         <div class="spacer"></div>
-        <a class="btn glass" data-file="lumora.apk" href="https://github.com/adeth0/lumora-site/releases/latest/download/lumora.apk"><svg><use href="#i-down"/></svg>Download APK</a>
+        <a class="btn glass" data-file="surging.apk" href="https://github.com/adeth0/surging-site/releases/latest/download/surging.apk"><svg><use href="#i-down"/></svg>Download APK</a>
         <a class="how" href="#install" data-tab="android">How to install →</a>
       </div>
 
@@ -335,9 +334,9 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
         <div class="pico"><svg><use href="#i-monitor"/></svg></div>
         <h3>Windows</h3>
         <p class="for">Windows 10 and 11, 64-bit. No installer: unzip and run.</p>
-        <div class="meta"><span>ZIP</span><span data-size="Lumora-Windows.zip">~30 MB</span><span>Windows 10+</span></div>
+        <div class="meta"><span>ZIP</span><span data-size="Surging-Windows.zip">~30 MB</span><span>Windows 10+</span></div>
         <div class="spacer"></div>
-        <a class="btn glass" data-file="Lumora-Windows.zip" href="https://github.com/adeth0/lumora-site/releases/latest/download/Lumora-Windows.zip"><svg><use href="#i-down"/></svg>Download for Windows</a>
+        <a class="btn glass" data-file="Surging-Windows.zip" href="https://github.com/adeth0/surging-site/releases/latest/download/Surging-Windows.zip"><svg><use href="#i-down"/></svg>Download for Windows</a>
         <a class="how" href="#install" data-tab="windows">How to install →</a>
       </div>
 
@@ -346,9 +345,9 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
         <div class="pico"><svg><use href="#i-laptop"/></svg></div>
         <h3>Mac</h3>
         <p class="for">Apple silicon and Intel Macs. Drag to Applications.</p>
-        <div class="meta"><span>ZIP</span><span data-size="Lumora-macOS.zip">~34 MB</span><span>macOS 10.15+</span></div>
+        <div class="meta"><span>ZIP</span><span data-size="Surging-macOS.zip">~34 MB</span><span>macOS 10.15+</span></div>
         <div class="spacer"></div>
-        <a class="btn glass" data-file="Lumora-macOS.zip" href="https://github.com/adeth0/lumora-site/releases/latest/download/Lumora-macOS.zip"><svg><use href="#i-down"/></svg>Download for Mac</a>
+        <a class="btn glass" data-file="Surging-macOS.zip" href="https://github.com/adeth0/surging-site/releases/latest/download/Surging-macOS.zip"><svg><use href="#i-down"/></svg>Download for Mac</a>
         <a class="how" href="#install" data-tab="mac">How to install →</a>
       </div>
     </div>
@@ -356,7 +355,7 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
     <div class="tvcode r">
       <div class="pico" style="margin:0"><svg><use href="#i-remote"/></svg></div>
       <p><b>Installing on a Fire TV?</b><br>Open the <b>Downloader</b> app on your TV and type this address:</p>
-      <span class="code">lumora.kavauralabs.com/apk</span>
+      <span class="code">surging.kavauralabs.com/apk</span>
     </div>
   </div>
 </section>
@@ -366,7 +365,7 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
     <div class="head center r">
       <div class="kicker">Features</div>
       <h2>Everything you want from IPTV.<br>Nothing you don't.</h2>
-      <p class="sub">Lumora takes the playlist from your provider and presents it like a premium TV service.</p>
+      <p class="sub">Surging takes the playlist from your provider and presents it like a premium TV service.</p>
     </div>
     <div class="feat">
       <div class="f r"><div class="ic"><svg><use href="#i-layers"/></svg></div><h3>A home screen that feels like TV</h3><p>A big featured banner and rows for Continue watching, favourites, live categories, new movies and series.</p></div>
@@ -375,7 +374,7 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
       <div class="f r"><div class="ic"><svg><use href="#i-remote"/></svg></div><h3>Built for the remote</h3><p>Every screen works with a TV remote. Flick up and down to change channel, or type a channel number to jump straight to it.</p></div>
       <div class="f r"><div class="ic"><svg><use href="#i-bolt"/></svg></div><h3>Smooth, reliable playback</h3><p>A powerful video engine that plays just about any stream, and reconnects by itself if a live channel drops.</p></div>
       <div class="f r"><div class="ic"><svg><use href="#i-heart"/></svg></div><h3>Favourites &amp; history</h3><p>Keep your go-to channels and films one click away, with recently watched always at the top.</p></div>
-      <div class="f r"><div class="ic"><svg><use href="#i-live"/></svg></div><h3>Xtream Codes &amp; M3U</h3><p>Sign in with your provider's server details or paste a playlist link. Lumora works out the rest.</p></div>
+      <div class="f r"><div class="ic"><svg><use href="#i-live"/></svg></div><h3>Xtream Codes &amp; M3U</h3><p>Sign in with your provider's server details or paste a playlist link. Surging works out the rest.</p></div>
       <div class="f r"><div class="ic"><svg><use href="#i-search"/></svg></div><h3>Search everything</h3><p>Find any channel, film or show in seconds across your whole playlist.</p></div>
       <div class="f r"><div class="ic"><svg><use href="#i-shield"/></svg></div><h3>Private by design</h3><p>No account, no tracking, no adverts. Your logins and history stay on your device.</p></div>
     </div>
@@ -389,9 +388,9 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
       <h2>Watching in three steps</h2>
     </div>
     <div class="steps">
-      <div class="step r"><h3>Install Lumora</h3><p>Download it for your device above. On a Fire TV, it's one address typed into the Downloader app.</p></div>
-      <div class="step r"><h3>Add your playlist</h3><p>Enter the Xtream Codes login or M3U link from your IPTV provider. Lumora checks it and loads everything.</p></div>
-      <div class="step r"><h3>Sit back</h3><p>Browse the guide, start a film, favourite your channels. Lumora keeps it all up to date automatically.</p></div>
+      <div class="step r"><h3>Install Surging</h3><p>Download it for your device above. On a Fire TV, it's one address typed into the Downloader app.</p></div>
+      <div class="step r"><h3>Add your playlist</h3><p>Enter the Xtream Codes login or M3U link from your IPTV provider. Surging checks it and loads everything.</p></div>
+      <div class="step r"><h3>Sit back</h3><p>Browse the guide, start a film, favourite your channels. Surging keeps it all up to date automatically.</p></div>
     </div>
   </div>
 </section>
@@ -420,9 +419,9 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
       <ol>
         <li>On the Fire TV home screen, search for <b>Downloader</b> (orange icon, by AFTVnews) and install it.</li>
         <li>Go to <b>Settings → My Fire TV → Developer options → Install unknown apps</b> and turn it <b>ON</b> for Downloader.<br><span>Can't see Developer options? Go to Settings → My Fire TV → About and press OK on your device name 7 times.</span></li>
-        <li>Open Downloader, select the address box and type <code>lumora.kavauralabs.com/apk</code>, then press <b>Go</b>.</li>
+        <li>Open Downloader, select the address box and type <code>surging.kavauralabs.com/apk</code>, then press <b>Go</b>.</li>
         <li>Choose <b>Install</b>, then <b>Open</b>. Afterwards choose <b>Delete</b> to remove the installer and free up space.</li>
-        <li>Lumora appears in your apps. Hold the Home button and pick <b>Apps</b> to move it to your home screen.</li>
+        <li>Surging appears in your apps. Hold the Home button and pick <b>Apps</b> to move it to your home screen.</li>
       </ol>
     </div>
 
@@ -433,7 +432,7 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
         <li>Install <b>Downloader</b> by AFTVnews from the Google Play Store on the TV.</li>
         <li>Turn on developer mode: <b>Settings → System → About</b>, then press OK on <b>Android TV OS build</b> 7 times.</li>
         <li>Allow installs: <b>Settings → Apps → Security &amp; restrictions → Unknown sources</b>, and turn on <b>Downloader</b>.</li>
-        <li>Open Downloader, type <code>lumora.kavauralabs.com/apk</code> and press <b>Go</b>, then <b>Install</b>.</li>
+        <li>Open Downloader, type <code>surging.kavauralabs.com/apk</code> and press <b>Go</b>, then <b>Install</b>.</li>
       </ol>
     </div>
 
@@ -441,9 +440,9 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
       <h3>Install from a USB stick</h3>
       <p class="sub">Handy for boxes without a browser or app store.</p>
       <ol>
-        <li>On a computer, download the APK from the Downloads section and copy <code>lumora.apk</code> onto a USB stick.</li>
+        <li>On a computer, download the APK from the Downloads section and copy <code>surging.apk</code> onto a USB stick.</li>
         <li>Plug it into the TV box. <span>Fire TV Sticks need a USB-OTG adapter; the Fire TV Cube and most boxes have a USB port.</span></li>
-        <li>Open a file manager app such as <b>X-plore File Manager</b> or <b>File Commander</b>, go to the USB stick and select <code>lumora.apk</code>.</li>
+        <li>Open a file manager app such as <b>X-plore File Manager</b> or <b>File Commander</b>, go to the USB stick and select <code>surging.apk</code>.</li>
         <li>Allow the file manager to install unknown apps when asked, then choose <b>Install</b>.</li>
       </ol>
     </div>
@@ -453,7 +452,7 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
       <ol>
         <li>Open this page on your phone and tap <b>Download APK</b>.</li>
         <li>Open the download. If asked, allow your browser to <b>install unknown apps</b>, then go back.</li>
-        <li>Tap <b>Install</b>. Lumora appears in your app drawer.</li>
+        <li>Tap <b>Install</b>. Surging appears in your app drawer.</li>
       </ol>
       <div class="note">Android may say the app is from an unknown developer. That's normal for apps installed outside the Play Store.</div>
     </div>
@@ -461,9 +460,9 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
     <div class="panel" data-panel="windows">
       <h3>Windows 10 &amp; 11</h3>
       <ol>
-        <li>Download <code>Lumora-Windows.zip</code> and open it.</li>
-        <li>Choose <b>Extract all</b> and pick a folder, for example <code>Documents\Lumora</code>.</li>
-        <li>Double-click <b>lumora.exe</b>. To keep it handy, right-click it and choose <b>Pin to Start</b>.</li>
+        <li>Download <code>Surging-Windows.zip</code> and open it.</li>
+        <li>Choose <b>Extract all</b> and pick a folder, for example <code>Documents\Surging</code>.</li>
+        <li>Double-click <b>surging.exe</b>. To keep it handy, right-click it and choose <b>Pin to Start</b>.</li>
       </ol>
       <div class="note">The first time, Windows may show "Windows protected your PC". Click <b>More info → Run anyway</b>. It only asks once.</div>
     </div>
@@ -471,9 +470,9 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
     <div class="panel" data-panel="mac">
       <h3>Mac</h3>
       <ol>
-        <li>Download <code>Lumora-macOS.zip</code>. Safari unzips it automatically; otherwise double-click it.</li>
-        <li>Drag <b>Lumora</b> into your <b>Applications</b> folder.</li>
-        <li>The first time, <b>right-click</b> Lumora and choose <b>Open</b>, then <b>Open</b> again.</li>
+        <li>Download <code>Surging-macOS.zip</code>. Safari unzips it automatically; otherwise double-click it.</li>
+        <li>Drag <b>Surging</b> into your <b>Applications</b> folder.</li>
+        <li>The first time, <b>right-click</b> Surging and choose <b>Open</b>, then <b>Open</b> again.</li>
       </ol>
       <div class="note">If macOS still blocks it, go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</div>
     </div>
@@ -516,14 +515,14 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
       <h2>Questions, answered</h2>
     </div>
     <div class="faq r">
-      <details><summary>Does Lumora come with channels?</summary><p>No. Lumora is a player: it plays the playlist you get from your own IPTV provider. Use it only with services you're entitled to watch.</p></details>
-      <details><summary>What do I need from my provider?</summary><p>Either an <b>Xtream Codes</b> login (server address, username and password) or an <b>M3U playlist link</b>. If you're given an M3U link containing a username and password, Lumora upgrades it to a full login automatically, so you also get movies, series and the TV guide.</p></details>
-      <details><summary>Is Lumora free?</summary><p>Yes. There are no subscriptions, accounts or adverts.</p></details>
-      <details><summary>Where does the TV guide come from?</summary><p>For Xtream Codes logins, Lumora uses your provider's own guide. For M3U playlists, it uses the guide link in the playlist, or one you add in the settings.</p></details>
-      <details><summary>How do I update Lumora?</summary><p>Install the new version the same way you installed the first one: on a Fire TV, open Downloader and enter <span class="inl">lumora.kavauralabs.com/apk</span> again. Your playlists, favourites and history are kept.</p></details>
-      <details><summary>A channel won't play. What can I do?</summary><p>Lumora retries dropped streams automatically. If a channel keeps failing, go to <b>Settings → Live stream format</b> and switch between MPEG-TS and HLS. If no channels work at all, check your subscription with your provider.</p></details>
+      <details><summary>Does Surging come with channels?</summary><p>No. Surging is a player: it plays the playlist you get from your own IPTV provider. Use it only with services you're entitled to watch.</p></details>
+      <details><summary>What do I need from my provider?</summary><p>Either an <b>Xtream Codes</b> login (server address, username and password) or an <b>M3U playlist link</b>. If you're given an M3U link containing a username and password, Surging upgrades it to a full login automatically, so you also get movies, series and the TV guide.</p></details>
+      <details><summary>Is Surging free?</summary><p>Yes. There are no subscriptions, accounts or adverts.</p></details>
+      <details><summary>Where does the TV guide come from?</summary><p>For Xtream Codes logins, Surging uses your provider's own guide. For M3U playlists, it uses the guide link in the playlist, or one you add in the settings.</p></details>
+      <details><summary>How do I update Surging?</summary><p>Install the new version the same way you installed the first one: on a Fire TV, open Downloader and enter <span class="inl">surging.kavauralabs.com/apk</span> again. Your playlists, favourites and history are kept.</p></details>
+      <details><summary>A channel won't play. What can I do?</summary><p>Surging retries dropped streams automatically. If a channel keeps failing, go to <b>Settings → Live stream format</b> and switch between MPEG-TS and HLS. If no channels work at all, check your subscription with your provider.</p></details>
       <details><summary>Can I use more than one playlist?</summary><p>Yes. Add as many as you like in Settings and switch between them. Each keeps its own favourites and history.</p></details>
-      <details><summary>Is my login safe?</summary><p>Your playlist details are stored only on your device and are sent only to your provider's server. Lumora has no servers of its own and collects nothing.</p></details>
+      <details><summary>Is my login safe?</summary><p>Your playlist details are stored only on your device and are sent only to your provider's server. Surging has no servers of its own and collects nothing.</p></details>
     </div>
   </div>
 </section>
@@ -532,7 +531,7 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
   <div class="wrap">
     <div class="final r">
       <h2>Ready for better TV?</h2>
-      <p class="sub" style="margin:0 auto">Download Lumora and add your playlist. It takes about two minutes.</p>
+      <p class="sub" style="margin:0 auto">Download Surging and add your playlist. It takes about two minutes.</p>
       <div class="cta">
         <a class="btn primary" href="#downloads"><svg><use href="#i-down"/></svg>Go to downloads</a>
         <a class="btn glass" href="#install">Read the install guide</a>
@@ -543,8 +542,8 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top"><span class="ring"></span>lumora</a>
-    <p>Lumora is a media player and does not provide, host or sell any channels or content. Use it only with playlists you are entitled to watch. A Kavaura Labs project.</p>
+    <a class="logo" href="#top"><span class="ring"></span>surging</a>
+    <p>Surging is a media player and does not provide, host or sell any channels or content. Use it only with playlists you are entitled to watch. A Kavaura Labs project.</p>
     <span id="foot-ver" style="margin-left:auto"></span>
   </div>
 </footer>
@@ -588,7 +587,7 @@ footer .logo .ring{width:20px;height:20px}footer .logo .ring:after{width:10px;he
   fetch('release.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
     if (!rel || !rel.version) return;
     var short = rel.version.replace(/\.0$/, '');
-    document.getElementById('hero-ver').textContent = 'Lumora ' + short + ' is here';
+    document.getElementById('hero-ver').textContent = 'Surging ' + short + ' is here';
     document.getElementById('relinfo').textContent = 'Latest version ' + rel.version + (rel.date ? ', released ' + rel.date : '') + '.';
     document.getElementById('foot-ver').textContent = 'Version ' + rel.version;
     var sizes = rel.sizesMB || {};
