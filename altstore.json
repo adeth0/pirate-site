@@ -1,0 +1,41 @@
+{
+    "name":  "Surging",
+    "identifier":  "com.kavauralabs.surging.source",
+    "sourceURL":  "https://surging.kavauralabs.com/altstore.json",
+    "subtitle":  "Your TV, beautifully.",
+    "iconURL":  "https://surging.kavauralabs.com/icon.png",
+    "website":  "https://surging.kavauralabs.com",
+    "tintColor":  "#7C5CFF",
+    "apps":  [
+                 {
+                     "name":  "Surging",
+                     "bundleIdentifier":  "com.kavauralabs.surging",
+                     "developerName":  "Kavaura Labs",
+                     "subtitle":  "A beautiful IPTV player",
+                     "iconURL":  "https://surging.kavauralabs.com/icon.png",
+                     "tintColor":  "#7C5CFF",
+                     "localizedDescription":  "Surging turns your IPTV playlist (Xtream Codes or M3U) into a cinematic TV experience, with a live TV guide, movies and series.",
+                     "category":  "entertainment",
+                     "versions":  [
+                                      {
+                                          "version":  "1.1.0",
+                                          "date":  "2026-12-11",
+                                          "size":  15582859,
+                                          "minOSVersion":  "15.0",
+                                          "downloadURL":  "https://github.com/adeth0/surging-site/releases/download/v1.1.0/Surging-iOS.ipa"
+                                      }
+                                  ],
+                     "appPermissions":  {
+                                            "entitlements":  [
+
+                                                             ],
+                                            "privacy":  {
+
+                                                        }
+                                        }
+                 }
+             ],
+    "news":  [
+
+             ]
+}
