@@ -123,8 +123,11 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-1.2px;margin:
 .head.center{text-align:center}.head.center .sub{margin:0 auto}
 
 /* Downloads */
-.dl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-@media (max-width:1060px){.dl{grid-template-columns:repeat(2,1fr)}}
+.dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.dl .card{padding:22px 18px}
+.card .btn{white-space:normal;text-align:center;padding:13px 14px;line-height:1.25}
+@media (max-width:1180px){.dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.dl{grid-template-columns:1fr}}
 .card{position:relative;background:linear-gradient(180deg,rgba(27,31,51,.75),rgba(18,21,36,.75));border:1px solid var(--stroke);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .2s}
 .card:hover{border-color:var(--stroke2);transform:translateY(-3px)}
@@ -260,7 +263,7 @@ footer .logo .ring{width:18px;height:20px}
         <a class="q" data-os="mac" data-file="Surging-macOS.zip" href="https://github.com/adeth0/surging-site/releases/latest/download/Surging-macOS.zip">
           <svg><use href="#i-laptop"/></svg><span><b>Mac</b><small>ZIP · <i data-size="Surging-macOS.zip">34 MB</i></small></span><svg class="dn"><use href="#i-down"/></svg></a>
         <a class="q" data-os="ios" href="#install" data-tab="ios">
-          <svg><use href="#i-phone"/></svg><span><b>iPhone &amp; iPad</b><small>By invitation</small></span><svg class="dn"><use href="#i-guide"/></svg></a>
+          <svg><use href="#i-phone"/></svg><span><b>iPhone &amp; iPad</b><small>IPA · sideload</small></span><svg class="dn"><use href="#i-guide"/></svg></a>
       </div>
       <div class="cta" style="margin-top:18px">
         <a class="btn glass" href="#features">See what it does</a>
@@ -336,7 +339,7 @@ footer .logo .ring{width:18px;height:20px}
         <p class="for">Windows 10 and 11, 64-bit. No installer: unzip and run.</p>
         <div class="meta"><span>ZIP</span><span data-size="Surging-Windows.zip">~30 MB</span><span>Windows 10+</span></div>
         <div class="spacer"></div>
-        <a class="btn glass" data-file="Surging-Windows.zip" href="https://github.com/adeth0/surging-site/releases/latest/download/Surging-Windows.zip"><svg><use href="#i-down"/></svg>Download for Windows</a>
+        <a class="btn glass" data-file="Surging-Windows.zip" href="https://github.com/adeth0/surging-site/releases/latest/download/Surging-Windows.zip"><svg><use href="#i-down"/></svg>Download ZIP</a>
         <a class="how" href="#install" data-tab="windows">How to install →</a>
       </div>
 
@@ -347,8 +350,19 @@ footer .logo .ring{width:18px;height:20px}
         <p class="for">Apple silicon and Intel Macs. Drag to Applications.</p>
         <div class="meta"><span>ZIP</span><span data-size="Surging-macOS.zip">~34 MB</span><span>macOS 10.15+</span></div>
         <div class="spacer"></div>
-        <a class="btn glass" data-file="Surging-macOS.zip" href="https://github.com/adeth0/surging-site/releases/latest/download/Surging-macOS.zip"><svg><use href="#i-down"/></svg>Download for Mac</a>
+        <a class="btn glass" data-file="Surging-macOS.zip" href="https://github.com/adeth0/surging-site/releases/latest/download/Surging-macOS.zip"><svg><use href="#i-down"/></svg>Download ZIP</a>
         <a class="how" href="#install" data-tab="mac">How to install →</a>
+      </div>
+
+      <div class="card r" data-os="ios">
+        <span class="badge">FOR THIS DEVICE</span>
+        <div class="pico"><svg><use href="#i-phone"/></svg></div>
+        <h3>iPhone &amp; iPad</h3>
+        <p class="for">Install with Sideloadly or AltStore using your own Apple ID.</p>
+        <div class="meta"><span>IPA</span><span data-size="Surging-iOS.ipa">~40 MB</span><span>iOS 15+</span></div>
+        <div class="spacer"></div>
+        <a class="btn glass" data-file="Surging-iOS.ipa" href="https://github.com/adeth0/surging-site/releases/latest/download/Surging-iOS.ipa"><svg><use href="#i-down"/></svg>Download IPA</a>
+        <a class="how" href="#install" data-tab="ios">How to install →</a>
       </div>
     </div>
 
@@ -479,12 +493,23 @@ footer .logo .ring{width:18px;height:20px}
 
     <div class="panel" data-panel="ios">
       <h3>iPhone &amp; iPad</h3>
-      <p class="sub">Apple only allows apps from the App Store or TestFlight, so iOS is available by invitation for now.</p>
+      <p class="sub">Surging isn't on the App Store, so you install it with your own free Apple ID using one of these tools. Needs iOS 15 or later.</p>
+      <div class="sub" style="margin:0 0 6px"><b style="color:var(--text)">Option 1: Sideloadly (easiest, uses a Windows PC or Mac)</b></div>
       <ol>
-        <li>Ask for a TestFlight invite link.</li>
-        <li>Install <b>TestFlight</b> from the App Store, then open the invite link on your iPhone or iPad.</li>
-        <li>Tap <b>Install</b>.</li>
+        <li>Download and install <b>Sideloadly</b> from <code>sideloadly.io</code> on your computer. On Windows it also needs iTunes and iCloud from Apple's website (not the Microsoft Store versions).</li>
+        <li>Download <code>Surging-iOS.ipa</code> from the Downloads section.</li>
+        <li>Plug your iPhone or iPad into the computer with a cable and tap <b>Trust</b> on the device.</li>
+        <li>Open Sideloadly, drag in <code>Surging-iOS.ipa</code>, enter your Apple ID and click <b>Start</b>.</li>
+        <li>On the iPhone: <b>Settings → General → VPN &amp; Device Management</b>, tap your Apple ID and choose <b>Trust</b>.</li>
+        <li>On iOS 16 and later, also turn on <b>Settings → Privacy &amp; Security → Developer Mode</b> and restart when asked.</li>
       </ol>
+      <div class="sub" style="margin:18px 0 6px"><b style="color:var(--text)">Option 2: AltStore or SideStore (refreshes on the phone)</b></div>
+      <ol>
+        <li>Set up <b>AltStore</b> (<code>altstore.io</code>) or <b>SideStore</b> (<code>sidestore.io</code>) by following their guide.</li>
+        <li>In the app, go to <b>Sources → +</b> and add <code>surging.kavauralabs.com/altstore.json</code>.</li>
+        <li>Open the Surging source and tap <b>Get</b>. New versions of Surging appear there as updates.</li>
+      </ol>
+      <div class="note">With a free Apple ID, Apple makes sideloaded apps expire after <b>7 days</b>. Re-sign it in Sideloadly, or let AltStore/SideStore refresh it automatically. Your playlists and favourites are kept.</div>
     </div>
   </div>
 </section>
