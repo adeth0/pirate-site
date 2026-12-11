@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumora · Download</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.png">
+<style>
+  :root{--bg:#05060B;--surface:#121524;--surface2:#1B1F33;--stroke:rgba(255,255,255,.12);--text:#F4F6FB;--dim:#9AA3B8;--teal:#3EE6C8;--violet:#7C5CFF;--pink:#FF5CA8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden}
+  body:before,body:after{content:"";position:fixed;border-radius:50%;filter:blur(40px);z-index:-1}
+  body:before{width:700px;height:700px;left:-250px;top:-300px;background:radial-gradient(circle,rgba(124,92,255,.35),transparent 65%)}
+  body:after{width:600px;height:600px;right:-220px;top:-260px;background:radial-gradient(circle,rgba(62,230,200,.18),transparent 65%)}
+  .wrap{max-width:1040px;margin:0 auto;padding:48px 20px 80px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:28px;letter-spacing:-.5px}
+  .ring{width:30px;height:30px;border-radius:50%;background:conic-gradient(var(--teal),var(--violet),var(--pink),var(--teal));box-shadow:0 0 24px rgba(124,92,255,.7);display:grid;place-items:center}
+  .ring:after{content:"";width:16px;height:16px;border-radius:50%;background:var(--bg)}
+  h1{font-size:clamp(38px,6vw,64px);line-height:1.02;margin:36px 0 14px;letter-spacing:-1px;background:linear-gradient(90deg,var(--teal),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--dim);font-size:18px;max-width:620px;margin:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:40px 0}
+  .card{background:rgba(18,21,36,.85);border:1px solid var(--stroke);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+  .card h3{margin:0;font-size:18px}
+  .card p{margin:0;color:var(--dim);font-size:14px;flex:1}
+  .tag{font-size:11px;font-weight:800;letter-spacing:1.3px;color:var(--teal)}
+  .btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;margin-top:10px;padding:12px 18px;border-radius:999px;background:#fff;color:#000;font-weight:700;text-decoration:none;transition:transform .15s}
+  .btn:hover{transform:scale(1.03)}
+  .btn.ghost{background:rgba(255,255,255,.1);color:var(--text)}
+  .btn.off{opacity:.45;pointer-events:none}
+  h2{font-size:26px;margin:56px 0 6px;letter-spacing:-.3px}
+  .sub{color:var(--dim);margin:0 0 18px}
+  ol{margin:0;padding-left:22px}
+  ol li{margin:8px 0}
+  code,.url{font-family:ui-monospace,Consolas,monospace;background:var(--surface2);border:1px solid var(--stroke);border-radius:8px;padding:2px 8px;color:var(--teal);word-break:break-all}
+  .url{display:block;font-size:clamp(16px,3vw,24px);padding:14px 18px;margin:12px 0;text-align:center}
+  .steps{background:rgba(18,21,36,.85);border:1px solid var(--stroke);border-radius:20px;padding:22px 26px}
+  .note{color:var(--dim);font-size:14px;margin-top:14px}
+  footer{color:#636B80;font-size:13px;margin-top:64px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo"><span class="ring"></span>lumora</div>
+  <h1>Your TV,<br>beautifully.</h1>
+  <p class="lead">Install Lumora on your Fire TV, Android TV, phone, tablet or computer, then sign in with your IPTV playlist.</p>
+  <p class="note" id="ver"></p>
+
+  <div class="grid">
+    <div class="card">
+      <span class="tag">FIRE TV · ANDROID TV · ANDROID</span>
+      <h3>Android app (APK)</h3>
+      <p>One file for Fire TV Stick, Fire TV Cube, Google TV / Android TV boxes, phones and tablets.</p>
+      <a class="btn" id="apk" href="https://github.com/adeth0/lumora-site/releases/latest/download/lumora.apk">Download APK</a>
+    </div>
+    <div class="card">
+      <span class="tag">WINDOWS 10 / 11</span>
+      <h3>Windows</h3>
+      <p>Unzip and run <code>lumora.exe</code>. No installer needed.</p>
+      <a class="btn ghost" id="win" href="https://github.com/adeth0/lumora-site/releases/latest/download/Lumora-Windows.zip">Download for Windows</a>
+    </div>
+    <div class="card">
+      <span class="tag">MACOS</span>
+      <h3>Mac</h3>
+      <p>Unzip and drag Lumora to Applications. The first time, right-click it and choose Open.</p>
+      <a class="btn ghost" id="mac" href="https://github.com/adeth0/lumora-site/releases/latest/download/Lumora-macOS.zip">Download for Mac</a>
+    </div>
+    <div class="card">
+      <span class="tag">IPHONE · IPAD</span>
+      <h3>iOS</h3>
+      <p>Apple only allows installs through TestFlight or a signed build. Ask for an invite link.</p>
+      <a class="btn ghost off">Invite only</a>
+    </div>
+  </div>
+
+  <h2>Install on Fire TV</h2>
+  <p class="sub">Takes about 2 minutes. You only do this once; updates install the same way.</p>
+  <div class="steps">
+    <ol>
+      <li>On the Fire TV home screen, search for <b>Downloader</b> (orange icon, by AFTVnews) and install it.</li>
+      <li>Go to <b>Settings → My Fire TV → Developer options → Install unknown apps</b> and turn it <b>ON</b> for Downloader.<br>
+        <span class="note">Can't see Developer options? Go to <b>Settings → My Fire TV → About</b> and click your device name 7 times.</span></li>
+      <li>Open Downloader, select the address box and type:
+        <span class="url">lumora.kavauralabs.com/apk</span></li>
+      <li>Press <b>Go</b>, then <b>Install</b>, then <b>Open</b>. Choose <b>Delete</b> afterwards to free up space.</li>
+      <li>In Lumora, enter your playlist details. Done.</li>
+    </ol>
+  </div>
+
+  <h2>Install on Android TV / Google TV</h2>
+  <div class="steps">
+    <ol>
+      <li>Install <b>Downloader</b> by AFTVnews from the Google Play Store on the TV.</li>
+      <li>Go to <b>Settings → Apps → Security &amp; restrictions → Unknown sources</b> and allow <b>Downloader</b>.<br>
+        <span class="note">On Google TV: Settings → System → About → click "Android TV OS build" 7 times to enable developer mode first.</span></li>
+      <li>Open Downloader and enter the same address as above, then Install.</li>
+    </ol>
+  </div>
+
+  <h2>Install from a USB stick</h2>
+  <div class="steps">
+    <ol>
+      <li>Copy <code>lumora.apk</code> onto a USB stick.</li>
+      <li>Plug it into the TV box (Fire TV Sticks need a USB-OTG adapter; Fire TV Cube and most boxes have a USB port).</li>
+      <li>Open a file manager app (e.g. <b>X-plore File Manager</b> or <b>File Commander</b>), browse to the USB stick and select <code>lumora.apk</code>.</li>
+      <li>Allow the file manager to install unknown apps when asked, then Install.</li>
+    </ol>
+  </div>
+
+  <h2>Using the remote</h2>
+  <div class="steps">
+    <ol>
+      <li><b>OK</b>: open / play. In the player, OK shows the controls.</li>
+      <li><b>Up / Down</b> while watching live TV: previous / next channel. Number keys jump straight to a channel.</li>
+      <li><b>Left / Right</b> while watching a film: rewind 10s / skip 30s.</li>
+      <li><b>Back</b>: hides the controls, then exits the player. On the home screen it takes you to the menu bar.</li>
+    </ol>
+  </div>
+
+  <footer>Lumora is a media player and does not include any channels or content. Use it only with playlists you are entitled to watch.</footer>
+</div>
+<script>
+  // release.json is written by tool/publish.ps1: it lists the version and which files the latest release has.
+  fetch('release.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
+    if (!rel) return;
+    var have = rel.files || [];
+    [['apk', 'lumora.apk'], ['win', 'Lumora-Windows.zip'], ['mac', 'Lumora-macOS.zip']].forEach(function (p) {
+      var a = document.getElementById(p[0]);
+      if (have.indexOf(p[1]) < 0) { a.classList.add('off'); a.textContent = 'Coming soon'; }
+    });
+    var v = document.getElementById('ver');
+    if (v && rel.version) v.textContent = 'Latest version ' + rel.version + (rel.date ? ' · ' + rel.date : '');
+  }).catch(function () {});
+</script>
+</body>
+</html>
