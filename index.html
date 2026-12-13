@@ -180,6 +180,7 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-1.2px;margin:
 .panel li span{color:var(--dim)}
 .panel code,.inl{font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:var(--teal);background:rgba(5,6,11,.6);border:1px solid var(--stroke);border-radius:7px;padding:1px 7px}
 .note{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(63,123,255,.10);border:1px solid rgba(63,123,255,.3);color:var(--dim);font-size:14px}
+.note.warn{background:rgba(255,190,90,.08);border-color:rgba(255,190,90,.35);margin:0 0 18px}
 
 /* Remote */
 .remote{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -204,6 +205,7 @@ details p{margin:0 0 18px;color:var(--dim)}
 footer{padding:40px 0 56px;color:var(--faint);font-size:13px;position:relative;z-index:1}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;border-top:1px solid var(--stroke);padding-top:28px}
 footer p{margin:0;max-width:640px}
+footer .dev{color:var(--dim)}footer .dev b{color:var(--text);font-weight:700}
 footer .logo{font-size:18px}
 footer .logo .ring{width:26px;height:29px}
 
@@ -504,6 +506,7 @@ footer .logo .ring{width:26px;height:29px}
     <div class="panel" data-panel="ios">
       <h3>iPhone &amp; iPad</h3>
       <p class="sub">Surging isn't on the App Store, so you install it with your own free Apple ID using one of these tools. Needs iOS 15 or later.</p>
+      <div class="note warn"><b>Seeing "no provisioning profile"?</b> That happens when the IPA is opened straight on the iPhone (an "IPA installer" app or website, Files, 3uTools "Install IPA", iTunes or Apple Configurator). iPhones only run apps signed by Apple for that device, so the IPA has to be signed with <b>your Apple ID</b> first. Sideloadly, AltStore and SideStore below do that for you, and then it installs normally.</div>
       <div class="sub" style="margin:0 0 6px"><b style="color:var(--text)">Option 1: Sideloadly (easiest, uses a Windows PC or Mac)</b></div>
       <ol>
         <li>Download and install <b>Sideloadly</b> from <code>sideloadly.io</code> on your computer. On Windows it also needs iTunes and iCloud from Apple's website (not the Microsoft Store versions).</li>
@@ -520,6 +523,10 @@ footer .logo .ring{width:26px;height:29px}
         <li>Open the Surging source and tap <b>Get</b>. New versions of Surging appear there as updates.</li>
       </ol>
       <div class="note">With a free Apple ID, Apple makes sideloaded apps expire after <b>7 days</b>. Re-sign it in Sideloadly, or let AltStore/SideStore refresh it automatically. Your playlists and favourites are kept.</div>
+      <div class="sub" style="margin:18px 0 6px"><b style="color:var(--text)">Option 3: TrollStore (only on iPhones that support it)</b></div>
+      <ol>
+        <li>If your iPhone already has <b>TrollStore</b>, open the downloaded <code>Surging-iOS.ipa</code> with it and tap <b>Install</b>. No Apple ID needed and it never expires.</li>
+      </ol>
     </div>
   </div>
 </section>
@@ -556,6 +563,7 @@ footer .logo .ring{width:26px;height:29px}
       <details><summary>Where does the TV guide come from?</summary><p>For Xtream Codes logins, Surging uses your provider's own guide. For M3U playlists, it uses the guide link in the playlist, or one you add in the settings.</p></details>
       <details><summary>How do I update Surging?</summary><p>Install the new version the same way you installed the first one: on a Fire TV, open Downloader and enter <span class="inl">surging.kavauralabs.com/apk</span> again. Your playlists, favourites and history are kept.</p></details>
       <details><summary>A channel won't play. What can I do?</summary><p>Surging retries dropped streams automatically. If a channel keeps failing, go to <b>Settings → Live stream format</b> and switch between MPEG-TS and HLS. If no channels work at all, check your subscription with your provider.</p></details>
+      <details><summary>Why won't it install on my iPhone?</summary><p>An error like "no provisioning profile embedded" means the IPA was opened directly on the iPhone. Apple only lets iPhones run apps signed for that device, so install it with <b>Sideloadly</b>, <b>AltStore</b> or <b>SideStore</b>: they sign it with your own Apple ID first. See the iPhone &amp; iPad tab in the install guide. With a free Apple ID it needs re-signing every 7 days.</p></details>
       <details><summary>Can I use more than one playlist?</summary><p>Yes. Add as many as you like in Settings and switch between them. Each keeps its own favourites and history.</p></details>
       <details><summary>Is my login safe?</summary><p>Your playlist details are stored only on your device and are sent only to your provider's server. Surging has no servers of its own and collects nothing.</p></details>
     </div>
@@ -578,7 +586,7 @@ footer .logo .ring{width:26px;height:29px}
 <footer>
   <div class="wrap">
     <a class="logo" href="#top"><span class="ring"></span>Surging</a>
-    <p>Surging is a media player and does not provide, host or sell any channels or content. Use it only with playlists you are entitled to watch. A Kavaura Labs project.</p>
+    <p>Surging is a media player and does not provide, host or sell any channels or content. Use it only with playlists you are entitled to watch.<br><span class="dev">Developed by <b>Martin Kavanagh</b></span> · A Kavaura Labs project.</p>
     <span id="foot-ver" style="margin-left:auto"></span>
   </div>
 </footer>
