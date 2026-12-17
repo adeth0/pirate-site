@@ -1,6 +1,6 @@
 {
-    "version":  "1.2.0",
-    "date":  "13 Dec 2026",
+    "version":  "1.3.0",
+    "date":  "17 Dec 2026",
     "files":  [
                   "Surging-iOS.ipa",
                   "Surging-macOS.zip",
@@ -11,6 +11,6 @@
                     "Surging-iOS.ipa":  16,
                     "Surging-macOS.zip":  36,
                     "Surging-Windows.zip":  32,
-                    "Surging.apk":  91
+                    "Surging.apk":  107
                 }
 }
