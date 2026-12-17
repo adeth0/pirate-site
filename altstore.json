@@ -18,11 +18,11 @@
                      "category":  "entertainment",
                      "versions":  [
                                       {
-                                          "version":  "3.1.0",
+                                          "version":  "3.1.1",
                                           "date":  "2026-12-17",
-                                          "size":  16783845,
+                                          "size":  16810643,
                                           "minOSVersion":  "15.0",
-                                          "downloadURL":  "https://github.com/adeth0/pirate-site/releases/download/v3.1.0/Pirate-iOS.ipa"
+                                          "downloadURL":  "https://github.com/adeth0/pirate-site/releases/download/v3.1.1/Pirate-iOS.ipa"
                                       }
                                   ],
                      "appPermissions":  {
