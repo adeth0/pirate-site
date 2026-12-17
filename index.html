@@ -8,8 +8,11 @@
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Pirate IPTV app">
 <meta property="og:description" content="Set sail for the sofa. An IPTV player for Fire TV, Android, Windows, Mac and iPhone.">
-<meta property="og:image" content="https://pirate.kavauralabs.com/icon.png">
+<meta property="og:image" content="https://pirate.kavauralabs.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.png">
+<link rel="preload" as="image" href="img/sea.webp">
+<link rel="preload" as="image" href="img/ship.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,500;100,700;125,800;125,900&display=swap" rel="stylesheet">
@@ -57,60 +60,58 @@ nav .wrap{display:flex;align-items:center;gap:30px;height:72px}
 .btn.off{pointer-events:none;opacity:.45}
 .btn.sm{min-height:42px;padding:0 20px;font-size:15px}
 
-/* Hero: a moonlit sea. Sizes follow --s, the side of the square ship drawing; its waterline is 79.6% down. */
-header{--s:min(50vw,82vh,680px);--sea:118px;position:relative;overflow:hidden;min-height:calc(100vh - 72px);display:flex;align-items:center;padding:40px 0 170px;isolation:isolate}
-header.hit{animation:shake .5s linear}
+/* Hero: photographic layers from one camera (sea, ship, mist), all 16:9 and stacked in .stage */
+header{position:relative;overflow:hidden;min-height:calc(100vh - 72px);display:flex;align-items:center;padding:40px 0 90px;isolation:isolate}
+.stage{position:absolute;left:0;top:0;width:max(128vw,calc(100vh*1.72));aspect-ratio:16/9;z-index:-2}
+.stage>*{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.stage .sea{animation:dawn 1.6s ease-out both}
+@keyframes dawn{from{opacity:0}}
+.stage .ship{animation:sail 3.4s cubic-bezier(.16,.8,.3,1) both}
+@keyframes sail{from{transform:translateX(-70%)}to{transform:none}}
+.stage .ship img{width:100%;height:100%;transform-origin:54% 68%;animation:rock 6s ease-in-out infinite alternate}
+@keyframes rock{from{transform:rotate(-.9deg) translateY(-.25%)}to{transform:rotate(.9deg) translateY(.35%)}}
+.stage .fire{left:36%;top:6%;width:36%;height:70%;background:none;border:0;padding:0;cursor:pointer}
+header.hit .stage{animation:shake .5s linear}
 @keyframes shake{0%{transform:none}10%{transform:translate(-10px,7px)}25%{transform:translate(8px,-6px)}40%{transform:translate(-6px,4px)}60%{transform:translate(4px,-2px)}80%{transform:translate(-2px,1px)}100%{transform:none}}
-.ghost{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:-4;font-weight:900;font-stretch:125%;font-size:27vw;letter-spacing:-.06em;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.09);white-space:nowrap;user-select:none}
-.hero{width:100%;z-index:5;pointer-events:none}.hero>div{max-width:min(590px,50vw);pointer-events:auto}
+.shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.5) 34%,transparent 56%),linear-gradient(transparent 72%,#000)}
+.hero{width:100%;z-index:5;pointer-events:none}.hero>div{max-width:min(560px,44vw);pointer-events:auto}
 .eyebrow{display:inline-flex;gap:12px;align-items:center;font-size:14px;font-weight:700;margin-bottom:22px}
 .eyebrow b{background:#fff;color:#000;padding:3px 10px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
 h1{font-size:clamp(38px,5vw,68px)}
 h1 small{display:block;font-size:.36em;letter-spacing:-.01em;margin-bottom:.8em;font-weight:800}
-.lead{color:#c4c4c4;font-size:19px;max-width:29em;margin:24px 0 30px}
+.lead{color:#dadada;font-size:19px;max-width:29em;margin:24px 0 30px}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
-.fine{color:#999;font-size:15px;margin:24px 0 0}
+.fine{color:#bdbdbd;font-size:15px;margin:24px 0 0}
 code,.code{background:#1c1c1c;border:1px solid var(--line);padding:2px 8px;border-radius:6px;color:#fff;font:600 .92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-
-.moon{position:absolute;right:calc(3vw + var(--s)*.02);bottom:calc(var(--sea) + var(--s)*.04);width:calc(var(--s)*.86);aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#d9d9d9,#5c5c5c);box-shadow:0 0 calc(var(--s)*.5) calc(var(--s)*.08) rgba(255,255,255,.17);z-index:-3;display:grid;place-items:center;animation:rise2 2.2s cubic-bezier(.2,.8,.2,1) both}
-.moon img{width:66%;opacity:.14}
-@keyframes rise2{from{transform:translateY(40%);opacity:0}}
-.cloud{position:absolute;height:calc(var(--s)*.03);border-radius:99px;background:rgba(12,12,12,.8);z-index:-3;animation:cloud var(--d) ease-in-out infinite alternate}
-.cloud::after{content:"";position:absolute;left:22%;width:50%;height:100%;bottom:72%;border-radius:99px;background:inherit}
-@keyframes cloud{from{transform:translateX(-60px)}to{transform:translateX(80px)}}
-.bolt{position:absolute;top:0;height:64%;width:auto;z-index:-3;opacity:0;fill:none;stroke:#fff;stroke-width:5}
-header.hit .bolt{animation:flash .7s ease-out}
-.ship{position:absolute;right:3vw;bottom:calc(var(--sea) - var(--s)*.204);width:var(--s);aspect-ratio:1;z-index:-1;background:none;border:0;padding:0;cursor:pointer;animation:sail 3.2s cubic-bezier(.16,.8,.3,1) both}
-@keyframes sail{0%{transform:translateX(-62vw) scale(.6);opacity:0}35%{opacity:1}100%{transform:none}}
-.ship span{position:absolute;inset:0;transform-origin:50% 80%;animation:rock 5s ease-in-out infinite alternate}
-@keyframes rock{from{transform:rotate(-1.7deg) translateY(-.8%)}to{transform:rotate(1.7deg) translateY(.8%)}}
-.ship img{position:absolute;inset:0;width:100%}
-.ship .arm,.ship .cap{left:6.667%;top:8.333%;width:33.333%}
-.ship .arm{transform-origin:44.5% 64.64%;transition:rotate .25s ease-out;rotate:-14deg}
-.ship .helm{left:28.167%;top:39.167%;width:11.667%;animation:helm 6s ease-in-out infinite alternate}
-@keyframes helm{from{transform:rotate(-80deg)}to{transform:rotate(80deg)}}
-.ship .eye{position:absolute;width:1.3%;aspect-ratio:1;margin:-.65%;border-radius:50%;background:#fff;box-shadow:0 0 12px 5px rgba(255,255,255,.55);opacity:0}
-.ship .e1{left:50.4%;top:36.4%}.ship .e2{left:57.9%;top:36.4%}
-header.hit .ship .eye,.ship:hover .eye{animation:eyes 1.8s}
-@keyframes eyes{15%,60%{opacity:1}}
-#seaback,#sea{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#seaback{z-index:-2}#sea{z-index:1}
-.hint{position:absolute;right:3vw;width:var(--s);bottom:20px;text-align:center;color:#b5b5b5;font-size:14px;z-index:2;pointer-events:none}
+.hint{position:absolute;right:26px;bottom:26px;color:#c9c9c9;font-size:14px;z-index:2;pointer-events:none}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
-header.hit .flash{animation:flash .45s ease-out}
-@keyframes flash{0%{opacity:.6}100%{opacity:0}}
-@media(max-width:900px){header{--s:min(92vw,460px);--sea:96px;padding:34px 0 calc(var(--s)*.80 + 130px);min-height:0;text-align:center}.hero>div{max-width:none}.ship,.hint{right:calc(50% - var(--s)/2)}.moon{right:calc(50% - var(--s)*.47)}.cta{justify-content:center}.lead{margin-inline:auto}.hint{bottom:14px}.ghost{display:none}}
+header.hit .flash{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:.38}100%{opacity:0}}
+@media(max-width:900px){header{min-height:0;padding:84vw 0 50px;text-align:center}.stage{width:190vw;left:-52vw;top:-2vw}.stage .sea{-webkit-mask:linear-gradient(#000 66%,transparent 92%);mask:linear-gradient(#000 66%,transparent 92%)}.shade{background:linear-gradient(transparent 60vw,#000 98vw)}.hero>div{max-width:none}.cta{justify-content:center}.lead{margin-inline:auto}.hint{display:none}}
 
-/* A small ship sails along the bottom of the window as you scroll */
+/* The captain, in the dark until your light finds the face */
+.captain{padding:0;--x:49%;--y:42%;--lit:0;position:relative;overflow:hidden;border-block:1px solid var(--line)}
+.captain .pic{position:relative;width:100%;aspect-ratio:16/9;max-height:92vh;overflow:hidden}
+.captain img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.captain .lamp{-webkit-mask:radial-gradient(circle at var(--x) var(--y),#000 4%,rgba(0,0,0,.55) 13%,transparent 25%);mask:radial-gradient(circle at var(--x) var(--y),#000 4%,rgba(0,0,0,.55) 13%,transparent 25%)}
+.captain .full{opacity:0}.captain.strike .full{animation:strike 1.5s ease-out}
+@keyframes strike{0%{opacity:1}8%{opacity:.2}14%{opacity:1}100%{opacity:0}}
+.captain .words{position:absolute;right:0;bottom:0;left:0;padding:90px 0 44px;background:linear-gradient(transparent,rgba(0,0,0,.85));pointer-events:none}
+.captain .words .sub{max-width:34em;color:#cfcfcf}
+@media(max-width:820px){.captain .pic{aspect-ratio:4/5}.captain .words{padding-bottom:26px}}
+
+/* A small ship sails
+ along the bottom of the window as you scroll */
 .voyage{position:fixed;left:0;right:0;bottom:0;height:3px;z-index:50;pointer-events:none;background:rgba(255,255,255,.12)}
 .voyage b{position:absolute;inset:0;background:#fff;transform-origin:0 0;transform:scaleX(0)}
-.voyage img{position:absolute;bottom:-4px;left:0;height:32px;width:auto;max-width:none;will-change:transform}
+.voyage img{position:absolute;bottom:0;left:0;height:44px;filter:brightness(1.9);width:auto;max-width:none;will-change:transform}
 
 /* Ticker */
 .tickwrap{overflow:hidden;padding:18px 0}
 .ticker{border-block:1px solid var(--line);background:#fff;color:#000;overflow:hidden;transform:rotate(-1.2deg) scale(1.02);margin:10px 0}
 .ticker div{display:flex;width:max-content;animation:tick 34s linear infinite}
 .ticker span{display:flex;align-items:center;gap:26px;padding:13px 13px;font-weight:900;font-stretch:125%;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
-.ticker img{height:34px;filter:invert(1)}
+.ticker img{height:40px;width:40px;padding:5px;border-radius:50%;background:#000}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 .head{max-width:760px;margin-bottom:46px}
@@ -159,7 +160,7 @@ header.hit .flash{animation:flash .45s ease-out}
 .panel ol,.panel ul{margin:20px 0 0;padding:0;list-style:none;counter-reset:n}
 .panel li{position:relative;padding:0 0 18px 52px}
 .panel ol>li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:-2px;width:32px;height:32px;display:grid;place-items:center;background:#fff;color:#000;font-weight:900;font-size:15px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
-.panel ul>li{padding-left:36px}.panel ul>li::before{content:"";position:absolute;left:0;top:3px;width:26px;height:23px;background:url(img/roger.svg) center/contain no-repeat}
+.panel ul>li{padding-left:36px}.panel ul>li::before{content:"";position:absolute;left:0;top:3px;width:26px;height:23px;background:url(img/roger_small.webp) center/contain no-repeat}
 .panel li span{color:var(--faint);font-size:15px}
 .note{margin-top:16px;padding:14px 18px;background:var(--panel2);border:1px solid var(--line);color:var(--dim);font-size:15.5px}
 .note.warn{border-color:#fff;color:var(--text)}
@@ -171,7 +172,7 @@ kbd{display:inline-block;min-width:2.1em;text-align:center;padding:3px 9px;borde
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:21px 0;font-weight:700;font-size:18px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:30px;height:30px;flex:none;background:url(img/wheel.svg) center/contain no-repeat;opacity:.6;transition:.6s cubic-bezier(.3,1.4,.5,1)}
+summary::after{content:"";width:30px;height:30px;flex:none;background:url(img/wheel.webp) center/contain no-repeat;opacity:.6;transition:.6s cubic-bezier(.3,1.4,.5,1)}
 details[open] summary::after{opacity:1;transform:rotate(180deg)}
 details p{margin:0 0 24px;color:var(--dim);max-width:44em}
 
@@ -194,14 +195,14 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
     <symbol id="i-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="5"/><circle cx="12" cy="8.5" r="2.2"/><path d="M10 14h.01M14 14h.01M10 17h.01M14 17h.01"/></symbol>
 </defs></svg>
-<div class="voyage" aria-hidden="true"><b id="wake"></b><img id="tiny" src="mark.svg" alt=""></div>
+<div class="voyage" aria-hidden="true"><b id="wake"></b><img id="tiny" src="img/ship_small.webp" alt=""></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="torch" id="torch" aria-hidden="true"></div>
 <div class="crypt" id="crypt" aria-hidden="true"></div>
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top"><img src="mark.svg" alt="" width="49" height="46">Pirate</a>
+    <a class="logo" href="#top"><img src="img/roger_small.webp" alt="" width="50" height="50">Pirate</a>
     <div class="links">
       <a href="#features">Features</a>
       <a href="#downloads">Download</a>
@@ -214,16 +215,16 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
 </nav>
 
 <header id="top">
-  <div class="ghost" aria-hidden="true">PIRATE</div>
-  <div aria-hidden="true">
-    <div class="moon"><img src="img/roger.svg" alt=""></div>
-    <i class="cloud" style="right:34vw;bottom:56%;width:17vw;--d:13s"></i><i class="cloud" style="right:3vw;bottom:66%;width:13vw;--d:17s"></i><i class="cloud" style="right:1vw;bottom:38%;width:15vw;--d:11s"></i>
-    <svg class="bolt" style="left:55%" viewBox="0 0 120 400"><path d="M70 0 40 70 76 110 30 190 66 230 22 320 48 345 20 400"/></svg>
-    <svg class="bolt" style="right:2%" viewBox="0 0 120 400"><path d="M40 0 72 60 34 130 84 190 52 260 92 330 70 400"/></svg>
+  <div class="stage" id="stage">
+    <img class="sea" src="img/sea.webp" alt="">
+    <div class="ship" id="ship"><img src="img/ship.webp" alt=""></div>
+    <canvas id="smoke" aria-hidden="true"></canvas>
+    <button class="fire" id="fire" aria-label="A pirate ship with a skull and crossbones sail under a full moon. Select to fire the cannons."></button>
   </div>
+  <div class="shade" aria-hidden="true"></div>
   <div class="wrap hero">
     <div>
-      <span class="eyebrow"><b>New</b><span id="hero-ver">Pirate 3.0 is here</span></span>
+      <span class="eyebrow"><b>New</b><span id="hero-ver">Pirate 3.1 is here</span></span>
       <h1><small>Pirate IPTV app</small>Set sail for the sofa.</h1>
       <p class="lead">Add your IPTV playlist and Pirate turns it into live TV with a guide, a film library and series that remember where you stopped. On your TV, phone, PC and Mac.</p>
       <div class="cta">
@@ -233,16 +234,18 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <p class="fine">On a Fire TV? Open Downloader and type <code>pirate.kavauralabs.com/apk</code></p>
     </div>
   </div>
-  <canvas id="seaback" aria-hidden="true"></canvas>
-  <button class="ship" id="ship" aria-label="A pirate ship with a skeleton captain at the wheel. Select to fire the cannons.">
-    <span><img src="img/scene_ship.svg" alt=""><img class="arm" id="arm" src="img/scene_arm.svg" alt=""><img class="cap" src="img/scene_captain.svg" alt=""><img class="helm" src="img/scene_wheel.svg" alt=""><i class="eye e1"></i><i class="eye e2"></i></span>
-  </button>
-  <canvas id="sea" aria-hidden="true"></canvas>
   <div class="hint">Select the ship to fire the cannons</div>
   <div class="flash" aria-hidden="true"></div>
 </header>
 
 <div class="tickwrap" aria-hidden="true"><div class="ticker"><div id="ticker"></div></div></div>
+
+<section class="captain" id="captain">
+  <div class="pic" role="img" aria-label="A skeleton captain in a leather eye patch, three-cornered hat and long coat, one hand on the ship's wheel and a cutlass raised in the other">
+    <img src="img/captain_dark.webp" alt="" loading="lazy"><img class="lamp" src="img/captain_lit.webp" alt="" loading="lazy"><img class="full" src="img/captain_lit.webp" alt="" loading="lazy">
+  </div>
+  <div class="words"><div class="wrap"><h2>Meet the captain</h2><p class="sub">Out of the dark every time you start Pirate. Play the opening in full, shorten it or turn it off.</p></div></div>
+</section>
 
 <section id="features">
   <div class="wrap">
@@ -254,7 +257,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <figure class="shot s12 r"><img src="img/home.jpg" width="1280" height="720" alt="Pirate home screen in black and white with a featured film and shortcuts"><figcaption><h3>Home knows where you left off</h3><p>Continue watching, recent channels, favourites and the newest films, all on one screen.</p></figcaption></figure>
       <figure class="shot s7 r"><img src="img/surprise.jpg" width="1280" height="720" loading="lazy" alt="Surprise me screen: the ship's wheel has stopped on a film"><figcaption><h3>Surprise me</h3><p>Can't decide? Spin the ship's wheel. Titles race past, it stops, and tonight's film is chosen.</p></figcaption></figure>
       <figure class="shot s5 r"><div class="crop" style="--pos:94% 50%"><img src="img/guide.jpg" width="1280" height="720" loading="lazy" alt="What's on now and later, with reminder bells"></div><figcaption><h3>Never miss the start</h3><p>Pick anything that's on later and Pirate tells you when it begins.</p></figcaption></figure>
-      <figure class="shot s5 r"><div class="crop" style="--pos:40% 50%"><img src="img/captain.jpg" width="1280" height="720" loading="lazy" alt="The opening: a skeleton captain with an eye patch raises his sword at the wheel"></div><figcaption><h3>Meet the captain</h3><p>Every time you start Pirate he sails in, raises his sword and fires the guns. Play it in full, shorten it or turn it off.</p></figcaption></figure>
+      <figure class="shot s5 r"><div class="crop" style="--pos:40% 50%"><img src="img/captain.jpg" width="1280" height="720" loading="lazy" alt="The opening: a skeleton captain with an eye patch raises his sword at the wheel"></div><figcaption><h3>An opening worth watching</h3><p>The ship sails in, lightning finds the captain and the guns fire. Turn the sound up.</p></figcaption></figure>
       <figure class="shot s7 r"><img src="img/profiles.jpg" width="1280" height="720" loading="lazy" alt="Who's watching: profile choice"><figcaption><h3>A profile for everyone</h3><p>Separate favourites, history and reminders, with an optional PIN.</p></figcaption></figure>
     </div>
 
@@ -592,7 +595,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
 
 <section class="final">
   <div class="wrap r">
-    <img src="mark.svg" alt="" width="268" height="250" loading="lazy">
+    <img src="img/roger.webp" alt="" width="270" height="270" loading="lazy">
     <h2>The sea is calm. The sofa is ready.</h2>
     <p class="sub">Download Pirate and add your playlist. It takes about two minutes.</p>
     <div class="cta"><a class="btn primary" href="#downloads"><svg><use href="#i-down"/></svg>Download Pirate</a></div>
@@ -601,8 +604,8 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top"><img src="mark.svg" alt="" width="49" height="46">Pirate</a>
-    <p>Pirate is a media player. It does not provide, host or sell any channels or content. Use it only with playlists you are entitled to watch.<br>Developed by <b>Martin Kavanagh</b>. A Kavaura Labs project.</p>
+    <a class="logo" href="#top"><img src="img/roger_small.webp" alt="" width="50" height="50">Pirate</a>
+    <p>Pirate is a media player. It does not provide, host or sell any channels or content. Use it only with playlists you are entitled to watch.<br>Developed by <b>Martin Kavanagh</b>. A Kavaura Labs project.<br>Skull made from <a href="https://sketchfab.com/3d-models/skull-3d-scan-49c2ca1e74bc4f95bd084f83f17b8b0a">a 3D scan by Rasmus.Eist</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed to black and white.</p>
     <span id="foot-ver"></span>
   </div>
 </footer>
@@ -614,7 +617,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
 
   // Ticker
   var words = ['Live TV', 'Films', 'Series', 'TV guide', 'Reminders', 'Surprise me', 'Profiles', 'QR setup', 'Fire TV', 'Android', 'Windows', 'Mac', 'iPhone'];
-  var run = '<span>' + words.map(function (w) { return w + '<img src="img/roger.svg" alt="">'; }).join('') + '</span>';
+  var run = '<span>' + words.map(function (w) { return w + '<img src="img/roger_small.webp" alt="">'; }).join('') + '</span>';
   $('#ticker').innerHTML = run + run;
 
   // Skulls, ships and wheels drifting in the dark, at different depths
@@ -622,7 +625,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
   var crypt = $('#crypt'), floats = spots.map(function (s, i) {
     var el = document.createElement('i');
     el.style.cssText = 'left:' + s[0] + '%;top:' + s[1] + '%';
-    el.innerHTML = '<img src="' + (i % 3 === 1 ? 'mark.svg' : i % 3 === 2 ? 'img/wheel.svg' : 'img/roger.svg') + '" alt="" style="width:' + s[2] + 'px;max-width:none;--o:' + s[3] + ';--r:' + s[4] + 'deg;--d:' + (6 + i) + 's">';
+    el.innerHTML = '<img src="' + (i % 3 === 1 ? 'img/ship_cut.webp' : i % 3 === 2 ? 'img/wheel.webp' : 'img/roger.webp') + '" alt="" style="width:' + s[2] + 'px;max-width:none;--o:' + s[3] + ';--r:' + s[4] + 'deg;--d:' + (6 + i) + 's">';
     crypt.appendChild(el);
     return { el: el, k: s[5] };
   });
@@ -639,64 +642,63 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
   addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  // The captain's sword and the torch follow the mouse
-  var head = $('#top'), ship = $('#ship'), arm = $('#arm'), torch = $('#torch');
+  // The torch follows the mouse, and lights the captain
+  var head = $('#top'), stage = $('#stage'), ship = $('#ship'), torch = $('#torch'), cap = $('#captain'), touched = false;
+  function lamp(x, y) { cap.style.setProperty('--x', x + 'px'); cap.style.setProperty('--y', y + 'px'); }
   addEventListener('pointermove', function (e) {
     if (calm) return;
     torch.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
-    var b = ship.getBoundingClientRect(), dx = e.clientX - (b.left + b.width * .215), dy = e.clientY - (b.top + b.height * .385);
-    // The raised blade points up and to the left; keep the arm within its reach.
-    var turn = (Math.atan2(dy, dx) + Math.PI / 2) * 180 / Math.PI + 22; if (turn > 180) turn -= 360;
-    arm.style.rotate = Math.max(-85, Math.min(24, turn)) + 'deg';
+    var b = cap.getBoundingClientRect();
+    if (e.clientY > b.top && e.clientY < b.bottom) { touched = true; lamp(e.clientX - b.left, e.clientY - b.top); }
   }, { passive: true });
+  // Until someone moves the light, it wanders over the captain by itself.
+  var capSeen = false;
+  function wander(now) {
+    if (!capSeen || touched || calm) return;
+    var t = now / 1000, w = cap.clientWidth, h = cap.clientHeight;
+    lamp(w * (.47 + .13 * Math.sin(t * .6)), h * (.44 + .13 * Math.sin(t * .83)));
+    requestAnimationFrame(wander);
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) {
+    capSeen = e[0].isIntersecting; cap.classList.toggle('strike', capSeen && !calm); if (capSeen) requestAnimationFrame(wander);
+  }, { threshold: .45 }).observe(cap);
 
-  // The sea, and smoke from the guns
-  var back = $('#seaback'), front = $('#sea'), bc = back.getContext('2d'), fc = front.getContext('2d'), puffs = [], fired = -9, seen = true, raf, W, H, dpr;
-  function fit() {
-    W = head.clientWidth; H = head.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
-    [back, front].forEach(function (c) { c.width = W * dpr; c.height = H * dpr; });
+  // Mist on the water, and smoke from the guns
+  var cv = $('#smoke'), c = cv.getContext('2d'), puffs = [], fired = -9, seen = true, raf, W, H, soft = {};
+  var mist = []; for (var m = 0; m < 9; m++) mist.push({ x: Math.random() * 1.3, y: .60 + Math.random() * .08, r: .10 + Math.random() * .10, v: .004 + Math.random() * .008 });
+  function fit() { W = Math.min(stage.clientWidth, 1600); H = W * 9 / 16; cv.width = W; cv.height = H; }
+  // One soft ball of smoke per shade, drawn once and stamped
+  function ball(g) {
+    if (soft[g]) return soft[g];
+    var b = soft[g] = document.createElement('canvas'); b.width = b.height = 128; var x = b.getContext('2d'), r = x.createRadialGradient(64, 64, 0, 64, 64, 64), k = 'rgba(' + g + ',' + g + ',' + g + ',';
+    r.addColorStop(0, k + '1)'); r.addColorStop(.45, k + '.55)'); r.addColorStop(1, k + '0)'); x.fillStyle = r; x.fillRect(0, 0, 128, 128); return b;
   }
-  function wave(c, y, amp, len, shift, line, shade, fill) {
-    c.beginPath();
-    for (var x = -10; x <= W + 12; x += 7) { var a = x / len * 6.283 + shift, v = y + Math.sin(a) * amp + Math.sin(a * .43 + shift * .7) * amp * .45; x < 0 ? c.moveTo(x, v) : c.lineTo(x, v); }
-    c.strokeStyle = 'rgb(' + shade + ',' + shade + ',' + shade + ')'; c.lineWidth = line; c.lineJoin = 'round'; c.stroke();
-    c.lineTo(W + 20, H + 20); c.lineTo(-20, H + 20); c.closePath(); c.fillStyle = fill; c.fill();
-  }
+  function puff(x, y, r, g, a, flat) { if (a < .004) return; c.globalAlpha = Math.min(1, a); c.drawImage(ball(g), x - r, y - r * (flat || 1), r * 2, r * 2 * (flat || 1)); }
   function paint(now) {
-    var t = now / 1000, s = ship.offsetWidth, y = H - parseFloat(getComputedStyle(head).getPropertyValue('--sea'));
-    [bc, fc].forEach(function (c) { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); });
-    wave(bc, y - s * .07, s * .006, s * .17, -t * .8, 1.5, 70, '#141414');
-    wave(bc, y - s * .035, s * .010, s * .26, t * 1.1, 2.5, 115, '#101010');
-    // Smoke drifts between the ship and the sea.
-    var g = t - fired;
-    if (g < 2.4) {
-      var L = ship.offsetLeft, T = ship.offsetTop, k = s / 1200;
-      [459, 589, 719, 849].forEach(function (gx, i) {
-        var d = g - i * .05, x = L + gx * k, yy = T + 796 * k; if (d < 0) return;
-        puffs.forEach(function (p) {
-          var go = 1 - Math.exp(-d * 3.2), f = Math.max(0, 1 - d / 2), c = 160 + p.b * 60 | 0;
-          fc.fillStyle = 'rgba(' + c + ',' + c + ',' + c + ',' + .55 * f * f + ')'; fc.beginPath();
-          fc.arc(x + Math.cos(p.a + i) * 210 * p.r * go * k, yy + (Math.sin(p.a + i) * 100 * p.r + 60 - 90 * d * p.b) * go * k, (24 + 130 * go * p.b) * k, 0, 7); fc.fill();
-        });
-        if (d < .16) { fc.fillStyle = '#fff'; fc.beginPath(); for (var n = 0; n < 16; n++) { var r = (n % 2 ? 55 : 165) * k * (1 - d * 2), a = n * .3927 + i; fc.lineTo(x + Math.cos(a) * r, yy + Math.sin(a) * r); } fc.fill(); }
+    var t = now / 1000, g = t - fired;
+    c.clearRect(0, 0, W, H);
+    mist.forEach(function (p) { puff(((p.x + t * p.v) % 1.3 - .15) * W, p.y * H, p.r * W, 190, .10, .22); });
+    if (g < 2.6) [[.415, .640], [.455, .655], [.495, .668], [.535, .678]].forEach(function (gun, i) {
+      var d = g - i * .05, x = gun[0] * W, y = gun[1] * H; if (d < 0) return;
+      puffs.forEach(function (p) {
+        var go = 1 - Math.exp(-d * (2.2 + p.b)), f = Math.max(0, 1 - d / 2.4);
+        puff(x + (-.10 * p.r - .02 * d) * W * go, y + (.055 * p.r - .035 * p.u * d - .01 * d) * W * go, (.010 + .052 * go * p.b) * W, p.b > 1 ? 200 : 150, .46 * f * f);
       });
-    }
-    wave(fc, y, Math.max(6, s * .02), Math.max(150, s * .37), -t * 1.9, Math.max(4, s * .013), 255, '#0c0c0c');
-    wave(fc, y + 34, Math.max(5, s * .016), Math.max(130, s * .31), t * 1.5, 5, 165, '#070707');
-    wave(fc, y + 68, Math.max(4, s * .013), Math.max(140, s * .34), -t * 1.2, 4, 95, '#030303');
-    wave(fc, y + 98, 5, 170, t, 3, 48, '#000');
+      if (d < .22) { puff(x - .01 * W, y + .006 * W, .085 * W, 255, .75 * (1 - d / .22)); puff(x, y, .026 * W, 255, 1 - d / .22); }
+    });
+    c.globalAlpha = 1;
   }
   function loop(now) { paint(now); raf = seen && !calm ? requestAnimationFrame(loop) : 0; }
   function fire() {
     if (calm) return;
-    puffs = []; for (var i = 0; i < 9; i++) puffs.push({ a: Math.random() * 6.28, r: Math.random(), b: .5 + Math.random() });
+    puffs = []; for (var i = 0; i < 14; i++) puffs.push({ r: Math.random(), b: .5 + Math.random(), u: Math.random() - .35 });
     fired = performance.now() / 1000;
     head.classList.remove('hit'); void head.offsetWidth; head.classList.add('hit');
   }
   fit(); loop(performance.now());
   addEventListener('resize', function () { fit(); if (!raf) paint(performance.now()); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !raf) loop(performance.now()); }).observe(head);
-  ship.addEventListener('click', fire);
+  $('#fire').addEventListener('click', fire);
   // A broadside to say hello, once the ship has sailed in.
   ship.addEventListener('animationend', function (e) { if (e.animationName === 'sail') fire(); });
 
