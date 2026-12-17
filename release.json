@@ -1,16 +1,16 @@
 {
-    "version":  "2.0.0",
+    "version":  "3.0.0",
     "date":  "17 Dec 2026",
     "files":  [
-                  "Adeth-iOS.ipa",
-                  "Adeth-macOS.zip",
-                  "Adeth-Windows.zip",
-                  "Adeth.apk"
+                  "Pirate-iOS.ipa",
+                  "Pirate-macOS.zip",
+                  "Pirate-Windows.zip",
+                  "Pirate.apk"
               ],
     "sizesMB":  {
-                    "Adeth-iOS.ipa":  15,
-                    "Adeth-macOS.zip":  35,
-                    "Adeth-Windows.zip":  31,
-                    "Adeth.apk":  107
+                    "Pirate-iOS.ipa":  16,
+                    "Pirate-macOS.zip":  36,
+                    "Pirate-Windows.zip":  32,
+                    "Pirate.apk":  108
                 }
 }

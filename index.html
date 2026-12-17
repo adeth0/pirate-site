@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adeth IPTV app</title>
-<meta name="description" content="Adeth IPTV app: a black and white IPTV player for Fire TV, Android TV, Android, Windows, Mac and iPhone. Add your playlist and get a TV guide, films and series.">
+<title>Pirate IPTV app</title>
+<meta name="description" content="Pirate IPTV app: a black and white IPTV player for Fire TV, Android TV, Android, Windows, Mac and iPhone. Add your playlist and get a TV guide, films and series.">
 <meta name="theme-color" content="#000000">
-<meta property="og:title" content="Adeth IPTV app">
-<meta property="og:description" content="Killer TV. Dead simple. An IPTV player for Fire TV, Android, Windows, Mac and iPhone.">
-<meta property="og:image" content="https://adeth.kavauralabs.com/icon.png">
+<meta property="og:title" content="Pirate IPTV app">
+<meta property="og:description" content="Set sail for the sofa. An IPTV player for Fire TV, Android, Windows, Mac and iPhone.">
+<meta property="og:image" content="https://pirate.kavauralabs.com/icon.png">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +29,7 @@ h2{font-size:clamp(32px,5.2vw,60px);text-wrap:balance}
 h3{font-size:20px;letter-spacing:-.02em;line-height:1.2;font-weight:800}
 section{padding:110px 0;position:relative}
 
-/* Film grain, drifting skulls and a torch that follows the mouse */
+/* Film grain, drifting skulls and ships and a torch that follows the mouse */
 .grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(4) infinite}
 @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
 .crypt{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
@@ -38,13 +38,11 @@ section{padding:110px 0;position:relative}
 @keyframes drift{from{transform:translateY(-26px) rotate(calc(var(--r) - 7deg))}to{transform:translateY(26px) rotate(calc(var(--r) + 7deg))}}
 .torch{position:fixed;left:0;top:0;width:760px;height:760px;margin:-380px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 65%)}
 
-/* Scroll progress: a blade across the top */
-.blade{position:fixed;top:0;left:0;height:4px;width:100%;z-index:50;transform:scaleX(0);transform-origin:0 0;background:linear-gradient(#fff 50%,#9a9a9a 50%)}
 
 nav{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:30px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;font-stretch:125%;font-size:23px;letter-spacing:-.04em}
-.logo img{height:44px;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+.logo img{height:46px;width:auto;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
 .logo:hover img{transform:rotate(-12deg) scale(1.12)}
 .links{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px}
 .links a{text-decoration:none;color:var(--dim);background:linear-gradient(#fff,#fff) 0 100%/0 2px no-repeat;padding:4px 0;transition:.25s}
@@ -59,49 +57,60 @@ nav .wrap{display:flex;align-items:center;gap:30px;height:72px}
 .btn.off{pointer-events:none;opacity:.45}
 .btn.sm{min-height:42px;padding:0 20px;font-size:15px}
 
-/* Hero */
-header{position:relative;overflow:hidden;min-height:calc(100vh - 72px);display:flex;align-items:center;padding:40px 0 60px;isolation:isolate}
+/* Hero: a moonlit sea. Sizes follow --s, the side of the square ship drawing; its waterline is 79.6% down. */
+header{--s:min(50vw,82vh,680px);--sea:118px;position:relative;overflow:hidden;min-height:calc(100vh - 72px);display:flex;align-items:center;padding:40px 0 170px;isolation:isolate}
 header.hit{animation:shake .5s linear}
-@keyframes shake{0%{transform:none}10%{transform:translate(-14px,10px)}25%{transform:translate(11px,-8px)}40%{transform:translate(-8px,5px)}60%{transform:translate(5px,-3px)}80%{transform:translate(-2px,1px)}100%{transform:none}}
-.ghost{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-2;font-weight:900;font-stretch:125%;font-size:31vw;letter-spacing:-.06em;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.11);white-space:nowrap;user-select:none}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;width:100%}
+@keyframes shake{0%{transform:none}10%{transform:translate(-10px,7px)}25%{transform:translate(8px,-6px)}40%{transform:translate(-6px,4px)}60%{transform:translate(4px,-2px)}80%{transform:translate(-2px,1px)}100%{transform:none}}
+.ghost{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:-4;font-weight:900;font-stretch:125%;font-size:27vw;letter-spacing:-.06em;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.09);white-space:nowrap;user-select:none}
+.hero{width:100%;z-index:5;pointer-events:none}.hero>div{max-width:min(590px,50vw);pointer-events:auto}
 .eyebrow{display:inline-flex;gap:12px;align-items:center;font-size:14px;font-weight:700;margin-bottom:22px}
 .eyebrow b{background:#fff;color:#000;padding:3px 10px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
 h1{font-size:clamp(38px,5vw,68px)}
 h1 small{display:block;font-size:.36em;letter-spacing:-.01em;margin-bottom:.8em;font-weight:800}
-.lead{color:var(--dim);font-size:19px;max-width:33em;margin:24px 0 30px}
+.lead{color:#c4c4c4;font-size:19px;max-width:29em;margin:24px 0 30px}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
-.fine{color:var(--faint);font-size:15px;margin:24px 0 0}
+.fine{color:#999;font-size:15px;margin:24px 0 0}
 code,.code{background:#1c1c1c;border:1px solid var(--line);padding:2px 8px;border-radius:6px;color:#fff;font:600 .92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 
-.stage{position:relative;width:min(100%,520px);margin:0 auto;aspect-ratio:860/1040;background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
-.stage:before{content:"";position:absolute;inset:-12%;background:radial-gradient(closest-side,rgba(255,255,255,.2),transparent);z-index:-1}
-.stage img{position:absolute;inset:0;width:100%;height:100%}
-.stage .broken{opacity:1}.stage .whole{opacity:0}
-.stage .eye{position:absolute;width:3.2%;aspect-ratio:1;margin:-1.6%;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px rgba(255,255,255,.6),0 0 46px 16px rgba(255,255,255,.25);top:62.4%;animation:blink 5.5s infinite}
-.stage .eye.e1{left:35.1%}.stage .eye.e2{left:63%}
-@keyframes blink{0%,94%,100%{opacity:1;scale:1}97%{opacity:.1;scale:1 .1}}
-.stage.play .sword{animation:plunge 1.5s both}
-.stage.play .whole{animation:swapout 1.5s steps(1) both}
-.stage.play .broken{animation:swap 1.5s steps(1) both}
-@keyframes swapout{0%{opacity:1}74%{opacity:0}100%{opacity:0}}
-@keyframes swap{0%{opacity:0}74%{opacity:1}100%{opacity:1}}
-/* 33 degrees: x = .659 of the width and y = -.839 of the height for each length pulled back */
-@keyframes plunge{0%{opacity:0;transform:translate(98.8%,-125.8%);animation-timing-function:ease-out}32%{opacity:1;transform:translate(64%,-81.4%);animation-timing-function:ease-in-out}60%{transform:translate(82.4%,-104.9%);animation-timing-function:ease-in}74%{transform:translate(42.8%,-54.5%);animation-timing-function:cubic-bezier(.1,.9,.3,1)}80%{transform:none}84%{transform:rotate(2deg)}88%{transform:rotate(-1.5deg)}92%{transform:rotate(.9deg)}96%{transform:rotate(-.4deg)}100%{transform:none}}
-.stage .sword{transform-origin:65% 33.6%}
-.hint{position:absolute;bottom:-34px;left:0;right:0;text-align:center;color:var(--faint);font-size:14px}
-#shards{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.moon{position:absolute;right:calc(3vw + var(--s)*.02);bottom:calc(var(--sea) + var(--s)*.04);width:calc(var(--s)*.86);aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#d9d9d9,#5c5c5c);box-shadow:0 0 calc(var(--s)*.5) calc(var(--s)*.08) rgba(255,255,255,.17);z-index:-3;display:grid;place-items:center;animation:rise2 2.2s cubic-bezier(.2,.8,.2,1) both}
+.moon img{width:66%;opacity:.14}
+@keyframes rise2{from{transform:translateY(40%);opacity:0}}
+.cloud{position:absolute;height:calc(var(--s)*.03);border-radius:99px;background:rgba(12,12,12,.8);z-index:-3;animation:cloud var(--d) ease-in-out infinite alternate}
+.cloud::after{content:"";position:absolute;left:22%;width:50%;height:100%;bottom:72%;border-radius:99px;background:inherit}
+@keyframes cloud{from{transform:translateX(-60px)}to{transform:translateX(80px)}}
+.bolt{position:absolute;top:0;height:64%;width:auto;z-index:-3;opacity:0;fill:none;stroke:#fff;stroke-width:5}
+header.hit .bolt{animation:flash .7s ease-out}
+.ship{position:absolute;right:3vw;bottom:calc(var(--sea) - var(--s)*.204);width:var(--s);aspect-ratio:1;z-index:-1;background:none;border:0;padding:0;cursor:pointer;animation:sail 3.2s cubic-bezier(.16,.8,.3,1) both}
+@keyframes sail{0%{transform:translateX(-62vw) scale(.6);opacity:0}35%{opacity:1}100%{transform:none}}
+.ship span{position:absolute;inset:0;transform-origin:50% 80%;animation:rock 5s ease-in-out infinite alternate}
+@keyframes rock{from{transform:rotate(-1.7deg) translateY(-.8%)}to{transform:rotate(1.7deg) translateY(.8%)}}
+.ship img{position:absolute;inset:0;width:100%}
+.ship .arm,.ship .cap{left:6.667%;top:8.333%;width:33.333%}
+.ship .arm{transform-origin:44.5% 64.64%;transition:rotate .25s ease-out;rotate:-14deg}
+.ship .helm{left:28.167%;top:39.167%;width:11.667%;animation:helm 6s ease-in-out infinite alternate}
+@keyframes helm{from{transform:rotate(-80deg)}to{transform:rotate(80deg)}}
+.ship .eye{position:absolute;width:1.3%;aspect-ratio:1;margin:-.65%;border-radius:50%;background:#fff;box-shadow:0 0 12px 5px rgba(255,255,255,.55);opacity:0}
+.ship .e1{left:50.4%;top:36.4%}.ship .e2{left:57.9%;top:36.4%}
+header.hit .ship .eye,.ship:hover .eye{animation:eyes 1.8s}
+@keyframes eyes{15%,60%{opacity:1}}
+#seaback,#sea{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#seaback{z-index:-2}#sea{z-index:1}
+.hint{position:absolute;right:3vw;width:var(--s);bottom:20px;text-align:center;color:#b5b5b5;font-size:14px;z-index:2;pointer-events:none}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}
 header.hit .flash{animation:flash .45s ease-out}
-@keyframes flash{0%{opacity:.9}100%{opacity:0}}
-@media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center}.hero>:nth-child(2){order:-1}.stage{width:min(64vw,300px)}.cta{justify-content:center}.lead{margin-inline:auto}.hint{bottom:-26px}header{padding-top:20px}}
+@keyframes flash{0%{opacity:.6}100%{opacity:0}}
+@media(max-width:900px){header{--s:min(92vw,460px);--sea:96px;padding:34px 0 calc(var(--s)*.80 + 130px);min-height:0;text-align:center}.hero>div{max-width:none}.ship,.hint{right:calc(50% - var(--s)/2)}.moon{right:calc(50% - var(--s)*.47)}.cta{justify-content:center}.lead{margin-inline:auto}.hint{bottom:14px}.ghost{display:none}}
+
+/* A small ship sails along the bottom of the window as you scroll */
+.voyage{position:fixed;left:0;right:0;bottom:0;height:3px;z-index:50;pointer-events:none;background:rgba(255,255,255,.12)}
+.voyage b{position:absolute;inset:0;background:#fff;transform-origin:0 0;transform:scaleX(0)}
+.voyage img{position:absolute;bottom:-4px;left:0;height:32px;width:auto;max-width:none;will-change:transform}
 
 /* Ticker */
 .tickwrap{overflow:hidden;padding:18px 0}
 .ticker{border-block:1px solid var(--line);background:#fff;color:#000;overflow:hidden;transform:rotate(-1.2deg) scale(1.02);margin:10px 0}
 .ticker div{display:flex;width:max-content;animation:tick 34s linear infinite}
 .ticker span{display:flex;align-items:center;gap:26px;padding:13px 13px;font-weight:900;font-stretch:125%;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
-.ticker img{height:32px;filter:brightness(0)}
+.ticker img{height:34px;filter:invert(1)}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 .head{max-width:760px;margin-bottom:46px}
@@ -150,7 +159,7 @@ header.hit .flash{animation:flash .45s ease-out}
 .panel ol,.panel ul{margin:20px 0 0;padding:0;list-style:none;counter-reset:n}
 .panel li{position:relative;padding:0 0 18px 52px}
 .panel ol>li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:-2px;width:32px;height:32px;display:grid;place-items:center;background:#fff;color:#000;font-weight:900;font-size:15px;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
-.panel ul>li{padding-left:36px}.panel ul>li::before{content:"";position:absolute;left:0;top:3px;width:22px;height:24px;background:url(mark.svg) center/contain no-repeat}
+.panel ul>li{padding-left:36px}.panel ul>li::before{content:"";position:absolute;left:0;top:3px;width:26px;height:23px;background:url(img/roger.svg) center/contain no-repeat}
 .panel li span{color:var(--faint);font-size:15px}
 .note{margin-top:16px;padding:14px 18px;background:var(--panel2);border:1px solid var(--line);color:var(--dim);font-size:15.5px}
 .note.warn{border-color:#fff;color:var(--text)}
@@ -162,12 +171,12 @@ kbd{display:inline-block;min-width:2.1em;text-align:center;padding:3px 9px;borde
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:21px 0;font-weight:700;font-size:18px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"";width:24px;height:27px;flex:none;background:url(mark.svg) center/contain no-repeat;opacity:.45;transition:.35s}
+summary::after{content:"";width:30px;height:30px;flex:none;background:url(img/wheel.svg) center/contain no-repeat;opacity:.6;transition:.6s cubic-bezier(.3,1.4,.5,1)}
 details[open] summary::after{opacity:1;transform:rotate(180deg)}
 details p{margin:0 0 24px;color:var(--dim);max-width:44em}
 
 .final{text-align:center;padding:150px 0 130px;overflow:hidden}
-.final img{height:230px;margin:0 auto 24px;animation:drift 7s ease-in-out infinite alternate;--r:0deg}
+.final img{height:270px;width:auto;margin:0 auto 24px;animation:drift 7s ease-in-out infinite alternate;--r:0deg}
 .final .sub{margin:16px auto 30px}.final .cta{justify-content:center}
 footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--faint);font-size:14.5px}
 footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer p{margin:0;flex:1;min-width:260px;max-width:640px}footer b{color:#fff}footer .logo{color:#fff}
@@ -185,14 +194,14 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
     <symbol id="i-remote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="5"/><circle cx="12" cy="8.5" r="2.2"/><path d="M10 14h.01M14 14h.01M10 17h.01M14 17h.01"/></symbol>
 </defs></svg>
-<div class="blade" id="blade"></div>
+<div class="voyage" aria-hidden="true"><b id="wake"></b><img id="tiny" src="mark.svg" alt=""></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="torch" id="torch" aria-hidden="true"></div>
 <div class="crypt" id="crypt" aria-hidden="true"></div>
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top"><img src="mark.svg" alt="" width="37" height="44">Adeth</a>
+    <a class="logo" href="#top"><img src="mark.svg" alt="" width="49" height="46">Pirate</a>
     <div class="links">
       <a href="#features">Features</a>
       <a href="#downloads">Download</a>
@@ -200,34 +209,36 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <a href="#guide">User guide</a>
       <a href="#faq">FAQ</a>
     </div>
-    <a class="btn sm primary" href="#downloads">Get Adeth</a>
+    <a class="btn sm primary" href="#downloads">Get Pirate</a>
   </div>
 </nav>
 
 <header id="top">
-  <div class="ghost" aria-hidden="true">ADETH</div>
+  <div class="ghost" aria-hidden="true">PIRATE</div>
+  <div aria-hidden="true">
+    <div class="moon"><img src="img/roger.svg" alt=""></div>
+    <i class="cloud" style="right:34vw;bottom:56%;width:17vw;--d:13s"></i><i class="cloud" style="right:3vw;bottom:66%;width:13vw;--d:17s"></i><i class="cloud" style="right:1vw;bottom:38%;width:15vw;--d:11s"></i>
+    <svg class="bolt" style="left:55%" viewBox="0 0 120 400"><path d="M70 0 40 70 76 110 30 190 66 230 22 320 48 345 20 400"/></svg>
+    <svg class="bolt" style="right:2%" viewBox="0 0 120 400"><path d="M40 0 72 60 34 130 84 190 52 260 92 330 70 400"/></svg>
+  </div>
   <div class="wrap hero">
     <div>
-      <span class="eyebrow"><b>New</b><span id="hero-ver">Adeth 2.0 is here</span></span>
-      <h1><small>Adeth IPTV app</small>Killer TV.<br>Dead simple.</h1>
-      <p class="lead">Add your IPTV playlist and Adeth turns it into live TV with a guide, a film library and series that remember where you stopped. On your TV, phone, PC and Mac.</p>
+      <span class="eyebrow"><b>New</b><span id="hero-ver">Pirate 3.0 is here</span></span>
+      <h1><small>Pirate IPTV app</small>Set sail for the sofa.</h1>
+      <p class="lead">Add your IPTV playlist and Pirate turns it into live TV with a guide, a film library and series that remember where you stopped. On your TV, phone, PC and Mac.</p>
       <div class="cta">
-        <a class="btn primary" id="hero-dl" href="#downloads"><svg><use href="#i-down"/></svg><span>Download Adeth</span></a>
+        <a class="btn primary" id="hero-dl" href="#downloads"><svg><use href="#i-down"/></svg><span>Download Pirate</span></a>
         <a class="btn" href="#guide">Read the user guide</a>
       </div>
-      <p class="fine">On a Fire TV? Open Downloader and type <code>adeth.kavauralabs.com/apk</code></p>
-    </div>
-    <div>
-      <button class="stage" id="stage" aria-label="Skull with a sword through it. Select to play the animation again.">
-        <img class="sword" src="img/sword.svg" alt="">
-        <img class="whole" src="img/whole.svg" alt="">
-        <img class="broken" src="img/skull.svg" alt="">
-        <i class="eye e1"></i><i class="eye e2"></i>
-        <span class="hint">Go on. Stab it again.</span>
-      </button>
+      <p class="fine">On a Fire TV? Open Downloader and type <code>pirate.kavauralabs.com/apk</code></p>
     </div>
   </div>
-  <canvas id="shards" aria-hidden="true"></canvas>
+  <canvas id="seaback" aria-hidden="true"></canvas>
+  <button class="ship" id="ship" aria-label="A pirate ship with a skeleton captain at the wheel. Select to fire the cannons.">
+    <span><img src="img/scene_ship.svg" alt=""><img class="arm" id="arm" src="img/scene_arm.svg" alt=""><img class="cap" src="img/scene_captain.svg" alt=""><img class="helm" src="img/scene_wheel.svg" alt=""><i class="eye e1"></i><i class="eye e2"></i></span>
+  </button>
+  <canvas id="sea" aria-hidden="true"></canvas>
+  <div class="hint">Select the ship to fire the cannons</div>
   <div class="flash" aria-hidden="true"></div>
 </header>
 
@@ -240,10 +251,10 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <p class="sub">Posters and logos wait in the dark. Land on one and it comes alive in full colour. Prefer colour all the time? It's one switch.</p>
     </div>
     <div class="reel">
-      <figure class="shot s12 r"><img src="img/home.jpg" width="1280" height="720" alt="Adeth home screen in black and white with a featured film and shortcuts"><figcaption><h3>Home knows where you left off</h3><p>Continue watching, recent channels, favourites and the newest films, all on one screen.</p></figcaption></figure>
-      <figure class="shot s7 r"><img src="img/surprise.jpg" width="1280" height="720" loading="lazy" alt="Surprise me screen: the sword has landed on a film"><figcaption><h3>Surprise me</h3><p>Can't decide? Titles race past, the sword drops, and tonight's film is chosen.</p></figcaption></figure>
-      <figure class="shot s5 r"><div class="crop" style="--pos:94% 50%"><img src="img/guide.jpg" width="1280" height="720" loading="lazy" alt="What's on now and later, with reminder bells"></div><figcaption><h3>Never miss the start</h3><p>Pick anything that's on later and Adeth tells you when it begins.</p></figcaption></figure>
-      <figure class="shot s5 r"><div class="crop" style="--pos:50% 50%"><img src="img/opening.jpg" width="1280" height="720" loading="lazy" alt="The opening: bone shards fly as the sword hits"></div><figcaption><h3>An opening worth watching</h3><p>Sword, skull, sound. Play it in full, shorten it or turn it off.</p></figcaption></figure>
+      <figure class="shot s12 r"><img src="img/home.jpg" width="1280" height="720" alt="Pirate home screen in black and white with a featured film and shortcuts"><figcaption><h3>Home knows where you left off</h3><p>Continue watching, recent channels, favourites and the newest films, all on one screen.</p></figcaption></figure>
+      <figure class="shot s7 r"><img src="img/surprise.jpg" width="1280" height="720" loading="lazy" alt="Surprise me screen: the ship's wheel has stopped on a film"><figcaption><h3>Surprise me</h3><p>Can't decide? Spin the ship's wheel. Titles race past, it stops, and tonight's film is chosen.</p></figcaption></figure>
+      <figure class="shot s5 r"><div class="crop" style="--pos:94% 50%"><img src="img/guide.jpg" width="1280" height="720" loading="lazy" alt="What's on now and later, with reminder bells"></div><figcaption><h3>Never miss the start</h3><p>Pick anything that's on later and Pirate tells you when it begins.</p></figcaption></figure>
+      <figure class="shot s5 r"><div class="crop" style="--pos:40% 50%"><img src="img/captain.jpg" width="1280" height="720" loading="lazy" alt="The opening: a skeleton captain with an eye patch raises his sword at the wheel"></div><figcaption><h3>Meet the captain</h3><p>Every time you start Pirate he sails in, raises his sword and fires the guns. Play it in full, shorten it or turn it off.</p></figcaption></figure>
       <figure class="shot s7 r"><img src="img/profiles.jpg" width="1280" height="720" loading="lazy" alt="Who's watching: profile choice"><figcaption><h3>A profile for everyone</h3><p>Separate favourites, history and reminders, with an optional PIN.</p></figcaption></figure>
     </div>
 
@@ -252,10 +263,10 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <div><h3>Set up with a QR code</h3><p>Scan with your phone and type your playlist there instead of on a remote.</p></div>
       <div><h3>Clear what you've watched</h3><p>Remove one item, all channels, all films, or the lot.</p></div>
       <div><h3>Your speed</h3><p>Films and episodes from 0.75× to 2×, with 10-second back and 30-second skip.</p></div>
-      <div><h3>Sleep timer</h3><p>Nod off. Adeth stops after 15 minutes to two hours.</p></div>
+      <div><h3>Sleep timer</h3><p>Nod off. Pirate stops after 15 minutes to two hours.</p></div>
       <div><h3>Stream info</h3><p>See the resolution, frame rate, bitrate and buffer while you watch.</p></div>
-      <div><h3>Skull screensaver</h3><p>Leave it idle and the skull drifts about with the clock, saving your screen.</p></div>
-      <div><h3>Reconnects itself</h3><p>If a live stream drops, Adeth picks it up again without being asked.</p></div>
+      <div><h3>Ghost ship screensaver</h3><p>Leave it idle and the ship sails past the moon with the time in the sky.</p></div>
+      <div><h3>Reconnects itself</h3><p>If a live stream drops, Pirate picks it up again without being asked.</p></div>
       <div><h3>Keeps your secrets</h3><p>No account, no adverts, no tracking. Your playlist stays on your device.</p></div>
     </div>
   </div>
@@ -273,9 +284,9 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
         <div class="pico"><svg><use href="#i-tv"/></svg></div>
         <h3>Fire TV &amp; Android TV</h3>
         <p class="for">Fire TV Stick, Fire TV Cube, Google TV and Android TV boxes.</p>
-        <div class="meta"><span>APK</span><span data-size="Adeth.apk">~90 MB</span><span>Android 7+</span></div>
+        <div class="meta"><span>APK</span><span data-size="Pirate.apk">~90 MB</span><span>Android 7+</span></div>
         <div class="spacer"></div>
-        <a class="btn primary" data-file="Adeth.apk" href="https://github.com/adeth0/adeth-site/releases/latest/download/Adeth.apk"><svg><use href="#i-down"/></svg>Download APK</a>
+        <a class="btn primary" data-file="Pirate.apk" href="https://github.com/adeth0/pirate-site/releases/latest/download/Pirate.apk"><svg><use href="#i-down"/></svg>Download APK</a>
         <a class="how" href="#install" data-tab="firetv">How to install on a TV →</a>
       </div>
 
@@ -284,9 +295,9 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
         <div class="pico"><svg><use href="#i-phone"/></svg></div>
         <h3>Android phone &amp; tablet</h3>
         <p class="for">The same app, with touch controls. Works in landscape.</p>
-        <div class="meta"><span>APK</span><span data-size="Adeth.apk">~90 MB</span><span>Android 7+</span></div>
+        <div class="meta"><span>APK</span><span data-size="Pirate.apk">~90 MB</span><span>Android 7+</span></div>
         <div class="spacer"></div>
-        <a class="btn" data-file="Adeth.apk" href="https://github.com/adeth0/adeth-site/releases/latest/download/Adeth.apk"><svg><use href="#i-down"/></svg>Download APK</a>
+        <a class="btn" data-file="Pirate.apk" href="https://github.com/adeth0/pirate-site/releases/latest/download/Pirate.apk"><svg><use href="#i-down"/></svg>Download APK</a>
         <a class="how" href="#install" data-tab="android">How to install →</a>
       </div>
 
@@ -295,9 +306,9 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
         <div class="pico"><svg><use href="#i-monitor"/></svg></div>
         <h3>Windows</h3>
         <p class="for">Windows 10 and 11, 64-bit. No installer: unzip and run.</p>
-        <div class="meta"><span>ZIP</span><span data-size="Adeth-Windows.zip">~30 MB</span><span>Windows 10+</span></div>
+        <div class="meta"><span>ZIP</span><span data-size="Pirate-Windows.zip">~30 MB</span><span>Windows 10+</span></div>
         <div class="spacer"></div>
-        <a class="btn" data-file="Adeth-Windows.zip" href="https://github.com/adeth0/adeth-site/releases/latest/download/Adeth-Windows.zip"><svg><use href="#i-down"/></svg>Download ZIP</a>
+        <a class="btn" data-file="Pirate-Windows.zip" href="https://github.com/adeth0/pirate-site/releases/latest/download/Pirate-Windows.zip"><svg><use href="#i-down"/></svg>Download ZIP</a>
         <a class="how" href="#install" data-tab="windows">How to install →</a>
       </div>
 
@@ -306,9 +317,9 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
         <div class="pico"><svg><use href="#i-laptop"/></svg></div>
         <h3>Mac</h3>
         <p class="for">Apple silicon and Intel Macs. Drag to Applications.</p>
-        <div class="meta"><span>ZIP</span><span data-size="Adeth-macOS.zip">~34 MB</span><span>macOS 10.15+</span></div>
+        <div class="meta"><span>ZIP</span><span data-size="Pirate-macOS.zip">~34 MB</span><span>macOS 10.15+</span></div>
         <div class="spacer"></div>
-        <a class="btn" data-file="Adeth-macOS.zip" href="https://github.com/adeth0/adeth-site/releases/latest/download/Adeth-macOS.zip"><svg><use href="#i-down"/></svg>Download ZIP</a>
+        <a class="btn" data-file="Pirate-macOS.zip" href="https://github.com/adeth0/pirate-site/releases/latest/download/Pirate-macOS.zip"><svg><use href="#i-down"/></svg>Download ZIP</a>
         <a class="how" href="#install" data-tab="mac">How to install →</a>
       </div>
 
@@ -317,9 +328,9 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
         <div class="pico"><svg><use href="#i-phone"/></svg></div>
         <h3>iPhone &amp; iPad</h3>
         <p class="for">Install with Sideloadly or AltStore using your own Apple ID.</p>
-        <div class="meta"><span>IPA</span><span data-size="Adeth-iOS.ipa">~40 MB</span><span>iOS 15+</span></div>
+        <div class="meta"><span>IPA</span><span data-size="Pirate-iOS.ipa">~40 MB</span><span>iOS 15+</span></div>
         <div class="spacer"></div>
-        <a class="btn" data-file="Adeth-iOS.ipa" href="https://github.com/adeth0/adeth-site/releases/latest/download/Adeth-iOS.ipa"><svg><use href="#i-down"/></svg>Download IPA</a>
+        <a class="btn" data-file="Pirate-iOS.ipa" href="https://github.com/adeth0/pirate-site/releases/latest/download/Pirate-iOS.ipa"><svg><use href="#i-down"/></svg>Download IPA</a>
         <a class="how" href="#install" data-tab="ios">How to install →</a>
       </div>
     </div>
@@ -327,7 +338,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     <div class="tvcode r">
       <div class="pico" style="margin:0"><svg><use href="#i-remote"/></svg></div>
       <p><b>On a Fire TV?</b><br>Open the <b>Downloader</b> app on your TV and type this address:</p>
-      <span class="code">adeth.kavauralabs.com/apk</span>
+      <span class="code">pirate.kavauralabs.com/apk</span>
     </div>
   </div>
 </section>
@@ -354,9 +365,9 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <ol>
         <li>On the Fire TV home screen, search for <b>Downloader</b> (orange icon, by AFTVnews) and install it.</li>
         <li>Go to <b>Settings → My Fire TV → Developer options → Install unknown apps</b> and turn it <b>ON</b> for Downloader.<br><span>Can't see Developer options? Go to Settings → My Fire TV → About and press OK on your device name 7 times.</span></li>
-        <li>Open Downloader, select the address box and type <code>adeth.kavauralabs.com/apk</code>, then press <b>Go</b>.</li>
+        <li>Open Downloader, select the address box and type <code>pirate.kavauralabs.com/apk</code>, then press <b>Go</b>.</li>
         <li>Choose <b>Install</b>, then <b>Open</b>. Afterwards choose <b>Delete</b> to remove the installer and free up space.</li>
-        <li>Adeth appears in your apps. Hold the Home button and pick <b>Apps</b> to move it to your home screen.</li>
+        <li>Pirate appears in your apps. Hold the Home button and pick <b>Apps</b> to move it to your home screen.</li>
       </ol>
     </div>
 
@@ -367,7 +378,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
         <li>Install <b>Downloader</b> by AFTVnews from the Google Play Store on the TV.</li>
         <li>Turn on developer mode: <b>Settings → System → About</b>, then press OK on <b>Android TV OS build</b> 7 times.</li>
         <li>Allow installs: <b>Settings → Apps → Security &amp; restrictions → Unknown sources</b>, and turn on <b>Downloader</b>.</li>
-        <li>Open Downloader, type <code>adeth.kavauralabs.com/apk</code> and press <b>Go</b>, then <b>Install</b>.</li>
+        <li>Open Downloader, type <code>pirate.kavauralabs.com/apk</code> and press <b>Go</b>, then <b>Install</b>.</li>
       </ol>
     </div>
 
@@ -375,9 +386,9 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <h3>Install from a USB stick</h3>
       <p class="sub">Handy for boxes without a browser or app store.</p>
       <ol>
-        <li>On a computer, download the APK from the Downloads section and copy <code>Adeth.apk</code> onto a USB stick.</li>
+        <li>On a computer, download the APK from the Downloads section and copy <code>Pirate.apk</code> onto a USB stick.</li>
         <li>Plug it into the TV box. <span>Fire TV Sticks need a USB-OTG adapter; the Fire TV Cube and most boxes have a USB port.</span></li>
-        <li>Open a file manager app such as <b>X-plore File Manager</b> or <b>File Commander</b>, go to the USB stick and select <code>Adeth.apk</code>.</li>
+        <li>Open a file manager app such as <b>X-plore File Manager</b> or <b>File Commander</b>, go to the USB stick and select <code>Pirate.apk</code>.</li>
         <li>Allow the file manager to install unknown apps when asked, then choose <b>Install</b>.</li>
       </ol>
     </div>
@@ -387,7 +398,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <ol>
         <li>Open this page on your phone and tap <b>Download APK</b>.</li>
         <li>Open the download. If asked, allow your browser to <b>install unknown apps</b>, then go back.</li>
-        <li>Tap <b>Install</b>. Adeth appears in your app drawer.</li>
+        <li>Tap <b>Install</b>. Pirate appears in your app drawer.</li>
       </ol>
       <div class="note">Android may say the app is from an unknown developer. That's normal for apps installed outside the Play Store.</div>
     </div>
@@ -395,46 +406,46 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     <div class="panel" data-panel="windows">
       <h3>Windows 10 &amp; 11</h3>
       <ol>
-        <li>Download <code>Adeth-Windows.zip</code> and open it.</li>
-        <li>Choose <b>Extract all</b> and pick a folder, for example <code>Documents\Adeth</code>.</li>
-        <li>Double-click <b>Adeth.exe</b>. To keep it handy, right-click it and choose <b>Pin to Start</b>.</li>
+        <li>Download <code>Pirate-Windows.zip</code> and open it.</li>
+        <li>Choose <b>Extract all</b> and pick a folder, for example <code>Documents\Pirate</code>.</li>
+        <li>Double-click <b>Pirate.exe</b>. To keep it handy, right-click it and choose <b>Pin to Start</b>.</li>
       </ol>
-      <div class="note">The first time, Windows may show "Windows protected your PC". Click <b>More info → Run anyway</b>. It only asks once. If your PC has Smart App Control turned on, it may block Adeth with no way past it for a while, because Adeth isn't code-signed. Leave that protection on and try again later.</div>
+      <div class="note">The first time, Windows may show "Windows protected your PC". Click <b>More info → Run anyway</b>. It only asks once. If your PC has Smart App Control turned on, it may block Pirate with no way past it for a while, because Pirate isn't code-signed. Leave that protection on and try again later.</div>
     </div>
 
     <div class="panel" data-panel="mac">
       <h3>Mac</h3>
       <ol>
-        <li>Download <code>Adeth-macOS.zip</code>. Safari unzips it automatically; otherwise double-click it.</li>
-        <li>Drag <b>Adeth</b> into your <b>Applications</b> folder.</li>
-        <li>The first time, <b>right-click</b> Adeth and choose <b>Open</b>, then <b>Open</b> again.</li>
+        <li>Download <code>Pirate-macOS.zip</code>. Safari unzips it automatically; otherwise double-click it.</li>
+        <li>Drag <b>Pirate</b> into your <b>Applications</b> folder.</li>
+        <li>The first time, <b>right-click</b> Pirate and choose <b>Open</b>, then <b>Open</b> again.</li>
       </ol>
       <div class="note">If macOS still blocks it, go to <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</div>
     </div>
 
     <div class="panel" data-panel="ios">
       <h3>iPhone &amp; iPad</h3>
-      <p class="sub">Adeth isn't on the App Store, so you install it with your own free Apple ID using one of these tools. Needs iOS 15 or later.</p>
+      <p class="sub">Pirate isn't on the App Store, so you install it with your own free Apple ID using one of these tools. Needs iOS 15 or later.</p>
       <div class="note warn"><b>Seeing "no provisioning profile"?</b> That happens when the IPA is opened straight on the iPhone (an "IPA installer" app or website, Files, 3uTools "Install IPA", iTunes or Apple Configurator). iPhones only run apps signed by Apple for that device, so the IPA has to be signed with <b>your Apple ID</b> first. Sideloadly, AltStore and SideStore below do that for you, and then it installs normally.</div>
       <div class="sub" style="margin:0 0 6px"><b style="color:var(--text)">Option 1: Sideloadly (easiest, uses a Windows PC or Mac)</b></div>
       <ol>
         <li>Download and install <b>Sideloadly</b> from <code>sideloadly.io</code> on your computer. On Windows it also needs iTunes and iCloud from Apple's website (not the Microsoft Store versions).</li>
-        <li>Download <code>Adeth-iOS.ipa</code> from the Downloads section.</li>
+        <li>Download <code>Pirate-iOS.ipa</code> from the Downloads section.</li>
         <li>Plug your iPhone or iPad into the computer with a cable and tap <b>Trust</b> on the device.</li>
-        <li>Open Sideloadly, drag in <code>Adeth-iOS.ipa</code>, enter your Apple ID and click <b>Start</b>.</li>
+        <li>Open Sideloadly, drag in <code>Pirate-iOS.ipa</code>, enter your Apple ID and click <b>Start</b>.</li>
         <li>On the iPhone: <b>Settings → General → VPN &amp; Device Management</b>, tap your Apple ID and choose <b>Trust</b>.</li>
         <li>On iOS 16 and later, also turn on <b>Settings → Privacy &amp; Security → Developer Mode</b> and restart when asked.</li>
       </ol>
       <div class="sub" style="margin:18px 0 6px"><b style="color:var(--text)">Option 2: AltStore or SideStore (refreshes on the phone)</b></div>
       <ol>
         <li>Set up <b>AltStore</b> (<code>altstore.io</code>) or <b>SideStore</b> (<code>sidestore.io</code>) by following their guide.</li>
-        <li>In the app, go to <b>Sources → +</b> and add <code>adeth.kavauralabs.com/altstore.json</code>.</li>
-        <li>Open the Adeth source and tap <b>Get</b>. New versions of Adeth appear there as updates.</li>
+        <li>In the app, go to <b>Sources → +</b> and add <code>pirate.kavauralabs.com/altstore.json</code>.</li>
+        <li>Open the Pirate source and tap <b>Get</b>. New versions of Pirate appear there as updates.</li>
       </ol>
       <div class="note">With a free Apple ID, Apple makes sideloaded apps expire after <b>7 days</b>. Re-sign it in Sideloadly, or let AltStore/SideStore refresh it automatically. Your playlists and favourites are kept.</div>
       <div class="sub" style="margin:18px 0 6px"><b style="color:var(--text)">Option 3: TrollStore (only on iPhones that support it)</b></div>
       <ol>
-        <li>If your iPhone already has <b>TrollStore</b>, open the downloaded <code>Adeth-iOS.ipa</code> with it and tap <b>Install</b>. No Apple ID needed and it never expires.</li>
+        <li>If your iPhone already has <b>TrollStore</b>, open the downloaded <code>Pirate-iOS.ipa</code> with it and tap <b>Install</b>. No Apple ID needed and it never expires.</li>
       </ol>
     </div>
   </div>
@@ -444,7 +455,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
   <div class="wrap">
     <div class="head r">
       <h2>User guide</h2>
-      <p class="sub">Everything Adeth does and where to find it. Two minutes and you'll know the lot.</p>
+      <p class="sub">Everything Pirate does and where to find it. Two minutes and you'll know the lot.</p>
     </div>
     <div class="tabs r" role="tablist" aria-label="User guide">
       <button class="tab" role="tab" data-tab="g-start" aria-selected="true">Add a playlist</button>
@@ -461,9 +472,9 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <h3>Add a playlist</h3>
       <p class="sub">You need the login or link your IPTV provider gave you.</p>
       <ol>
-        <li>Open Adeth. The first time, it asks for your playlist straight away. Later it's under <b>Settings → Add playlist</b>.</li>
+        <li>Open Pirate. The first time, it asks for your playlist straight away. Later it's under <b>Settings → Add playlist</b>.</li>
         <li>Choose <b>Xtream Codes</b> if you have a server address, username and password. Choose <b>M3U playlist</b> if you have a link.</li>
-        <li>Fill it in and choose <b>Connect</b>. Adeth checks it works, then loads your channels.</li>
+        <li>Fill it in and choose <b>Connect</b>. Pirate checks it works, then loads your channels.</li>
       </ol>
       <div class="note"><b>Typing on a TV is slow.</b> Choose <b>Type it on your phone (QR code)</b>, scan the code and fill it in on your phone. Both need to be on the same Wi-Fi.</div>
       <div class="note"><b>Copy a playlist to another device:</b> in <b>Settings</b>, choose the QR button next to a playlist. On a phone or tablet, choose <b>Scan QR code</b> when adding one. The code contains your login, so only show it to people you trust.</div>
@@ -476,7 +487,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
         <li><b>Change channel:</b> up and down while watching, or type the channel number.</li>
         <li><b>See the channel list without leaving:</b> press left, or choose <b>Channels</b>.</li>
         <li><b>Go back to what you were watching:</b> choose <b>Last channel</b>.</li>
-        <li><b>Set a reminder:</b> in the TV Guide, choose a programme under <b>Later</b>. A filled bell means it's set. Adeth has to be open to remind you. Remove reminders in <b>Settings</b>.</li>
+        <li><b>Set a reminder:</b> in the TV Guide, choose a programme under <b>Later</b>. A filled bell means it's set. Pirate has to be open to remind you. Remove reminders in <b>Settings</b>.</li>
         <li><b>Leave:</b> Back or Escape returns you to where you were. <b>Home</b> goes to the home screen.</li>
       </ul>
     </div>
@@ -486,7 +497,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <ul>
         <li>Open <b>Movies</b> or <b>Series</b> and choose a poster for the details. <b>Search</b> looks through everything.</li>
         <li>Stop whenever you like. It appears under <b>Continue watching</b> and carries on from the same place.</li>
-        <li><b>Surprise me</b>, on the home screen, picks a film, series or channel for you. Choose <b>Spin again</b> if the skull got it wrong.</li>
+        <li><b>Surprise me</b>, on the home screen, picks a film, series or channel for you. Choose <b>Spin again</b> if the sea got it wrong.</li>
         <li>While watching, choose <b>Speed</b>, <b>Audio</b>, <b>Subtitles</b>, <b>Picture</b> or <b>Sleep</b> from the controls.</li>
         <li>The heart adds something to <b>My list</b>.</li>
       </ul>
@@ -498,7 +509,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
         <li>Choose your name at the top right, then <b>Add profile</b>. Pick a name and a picture.</li>
         <li>Each profile has its own favourites, history, reminders and playlist choice. Everyone on the device shares the playlists.</li>
         <li>Add a <b>PIN</b> to keep others out. It's a household lock, not strong security.</li>
-        <li>With more than one profile, Adeth asks <b>Who's watching?</b> when it starts.</li>
+        <li>With more than one profile, Pirate asks <b>Who's watching?</b> when it starts.</li>
         <li>Profiles stay on the device they were made on.</li>
       </ul>
     </div>
@@ -517,9 +528,9 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <p class="sub">All of these are in <b>Settings → Look &amp; feel</b>.</p>
       <ul>
         <li><b>Opening:</b> full, quick or off. Pressing any button skips it.</li>
-        <li><b>Opening sound:</b> the sword and the hit, on or off.</li>
+        <li><b>Opening sound:</b> the sea, the bell, thunder and cannon fire, on or off.</li>
         <li><b>Noir artwork:</b> posters and logos stay black and white until you land on them. Turn it off for colour everywhere.</li>
-        <li><b>Skull screensaver:</b> after 5 or 15 idle minutes, or never. It stays away while something is playing.</li>
+        <li><b>Ghost ship screensaver:</b> after 5 or 15 idle minutes, or never. It stays away while something is playing.</li>
       </ul>
     </div>
 
@@ -561,36 +572,37 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <h2>Questions</h2>
     </div>
     <div class="faq r">
-      <details><summary>I had this app when it was called Surging. What happens?</summary><p>Adeth is the same app with a new name and look. Your device sees it as a new app, so it installs next to Surging. <b>On Windows</b>, your playlists, profiles and history are brought over the first time you open Adeth. <b>On other devices</b>, add your playlist again: on a phone, choose <b>Scan QR code</b> and scan the share code from Surging's settings. Then remove Surging.</p></details>
-      <details><summary>Does Adeth come with channels?</summary><p>No. Adeth is a player: it plays the playlist you get from your own IPTV provider. Use it only with services you're entitled to watch.</p></details>
-      <details><summary>What do I need from my provider?</summary><p>Either an <b>Xtream Codes</b> login (server address, username and password) or an <b>M3U playlist link</b>. If you're given an M3U link containing a username and password, Adeth upgrades it to a full login automatically, so you also get movies, series and the TV guide.</p></details>
-      <details><summary>Is Adeth free?</summary><p>Yes. Adeth has no subscriptions, accounts or adverts.</p></details>
-      <details><summary>Where does the TV guide come from?</summary><p>For Xtream Codes logins, Adeth uses your provider's own guide. For M3U playlists, it uses the guide link in the playlist, or one you add in the settings.</p></details>
-      <details><summary>How do I update Adeth?</summary><p>Install the new version the same way you installed the first one: on a Fire TV, open Downloader and enter <span class="inl">adeth.kavauralabs.com/apk</span> again. Your playlists, favourites and history are kept.</p></details>
-      <details><summary>A channel won't play. What can I do?</summary><p>Adeth retries dropped streams automatically. If a channel keeps failing, go to <b>Settings → Live stream format</b> and switch between MPEG-TS and HLS. If no channels work at all, check your subscription with your provider.</p></details>
+      <details><summary>I had this app when it was called Adeth or Surging. What happens?</summary><p>Pirate is the same app with a new name and look. Your device sees it as a new app, so it installs next to the old one. <b>On Windows</b>, your playlists, profiles and history are brought over the first time you open Pirate. <b>On other devices</b>, add your playlist again: on a phone, choose <b>Scan QR code</b> and scan the share code from the old app's settings. Then remove the old app.</p></details>
+      <details><summary>It's called Pirate. Does it come with free channels?</summary><p>No. The name and the skulls are just for fun. Pirate is a player, like a TV without an aerial: it shows the playlist you add and nothing else. Use it only with playlists you're entitled to watch.</p></details>
+      <details><summary>Does Pirate come with channels?</summary><p>No. Pirate is a player: it plays the playlist you get from your own IPTV provider. Use it only with services you're entitled to watch.</p></details>
+      <details><summary>What do I need from my provider?</summary><p>Either an <b>Xtream Codes</b> login (server address, username and password) or an <b>M3U playlist link</b>. If you're given an M3U link containing a username and password, Pirate upgrades it to a full login automatically, so you also get movies, series and the TV guide.</p></details>
+      <details><summary>Is Pirate free?</summary><p>Yes. Pirate has no subscriptions, accounts or adverts.</p></details>
+      <details><summary>Where does the TV guide come from?</summary><p>For Xtream Codes logins, Pirate uses your provider's own guide. For M3U playlists, it uses the guide link in the playlist, or one you add in the settings.</p></details>
+      <details><summary>How do I update Pirate?</summary><p>Install the new version the same way you installed the first one: on a Fire TV, open Downloader and enter <span class="inl">pirate.kavauralabs.com/apk</span> again. Your playlists, favourites and history are kept.</p></details>
+      <details><summary>A channel won't play. What can I do?</summary><p>Pirate retries dropped streams automatically. If a channel keeps failing, go to <b>Settings → Live stream format</b> and switch between MPEG-TS and HLS. If no channels work at all, check your subscription with your provider.</p></details>
       <details><summary>Why won't it install on my iPhone?</summary><p>An error like "no provisioning profile embedded" means the IPA was opened directly on the iPhone. Apple only lets iPhones run apps signed for that device, so install it with <b>Sideloadly</b>, <b>AltStore</b> or <b>SideStore</b>: they sign it with your own Apple ID first. See the iPhone &amp; iPad tab in the install guide. With a free Apple ID it needs re-signing every 7 days.</p></details>
       <details><summary>Can I use more than one playlist?</summary><p>Yes. Add as many as you like in Settings and switch between them. Each keeps its own favourites and history.</p></details>
       <details><summary>How do I clear what I've watched?</summary><p>Go to <b>Settings → Recently watched</b>, or choose <b>Manage</b> next to Recently watched on the home screen. You can remove single items, all channels, all films and programmes, or everything.</p></details>
       <details><summary>Do profiles follow me to other devices?</summary><p>Not at the moment. Profiles, favourites and history are kept on each device, so nothing about what you watch leaves it.</p></details>
-      <details><summary>Can I skip the opening?</summary><p>Yes. Press any button, or choose <b>Settings → Look &amp; feel → Opening</b> to shorten it or turn it off. It has one brief white flash.</p></details>
-      <details><summary>Is my login safe?</summary><p>Your playlist details are stored only on your device and are sent only to your provider's server. Adeth has no servers of its own and collects nothing.</p></details>
+      <details><summary>Can I skip the opening?</summary><p>Yes. Press any button, or choose <b>Settings → Look &amp; feel → Opening</b> to shorten it or turn it off. It has a few brief white flashes: lightning, then the guns.</p></details>
+      <details><summary>Is my login safe?</summary><p>Your playlist details are stored only on your device and are sent only to your provider's server. Pirate has no servers of its own and collects nothing.</p></details>
     </div>
   </div>
 </section>
 
 <section class="final">
   <div class="wrap r">
-    <img src="mark.svg" alt="" width="190" height="230" loading="lazy">
-    <h2>Dead good telly awaits.</h2>
-    <p class="sub">Download Adeth and add your playlist. It takes about two minutes.</p>
-    <div class="cta"><a class="btn primary" href="#downloads"><svg><use href="#i-down"/></svg>Download Adeth</a></div>
+    <img src="mark.svg" alt="" width="268" height="250" loading="lazy">
+    <h2>The sea is calm. The sofa is ready.</h2>
+    <p class="sub">Download Pirate and add your playlist. It takes about two minutes.</p>
+    <div class="cta"><a class="btn primary" href="#downloads"><svg><use href="#i-down"/></svg>Download Pirate</a></div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top"><img src="mark.svg" alt="" width="37" height="44">Adeth</a>
-    <p>Adeth is a media player. It does not provide, host or sell any channels or content. Use it only with playlists you are entitled to watch.<br>Developed by <b>Martin Kavanagh</b>. A Kavaura Labs project.</p>
+    <a class="logo" href="#top"><img src="mark.svg" alt="" width="49" height="46">Pirate</a>
+    <p>Pirate is a media player. It does not provide, host or sell any channels or content. Use it only with playlists you are entitled to watch.<br>Developed by <b>Martin Kavanagh</b>. A Kavaura Labs project.</p>
     <span id="foot-ver"></span>
   </div>
 </footer>
@@ -602,79 +614,91 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
 
   // Ticker
   var words = ['Live TV', 'Films', 'Series', 'TV guide', 'Reminders', 'Surprise me', 'Profiles', 'QR setup', 'Fire TV', 'Android', 'Windows', 'Mac', 'iPhone'];
-  var run = '<span>' + words.map(function (w) { return w + '<img src="mark.svg" alt="">'; }).join('') + '</span>';
+  var run = '<span>' + words.map(function (w) { return w + '<img src="img/roger.svg" alt="">'; }).join('') + '</span>';
   $('#ticker').innerHTML = run + run;
 
-  // Skulls drifting in the dark, at different depths
+  // Skulls, ships and wheels drifting in the dark, at different depths
   var spots = [[4, 18, 150, .07, -14, .05], [86, 34, 230, .05, 12, .12], [10, 68, 260, .045, 9, .18], [70, 80, 120, .08, -20, .07], [46, 46, 90, .06, 24, .03], [92, 88, 170, .06, -8, .09], [30, 8, 80, .07, 16, .04], [58, 14, 130, .04, -11, .14]];
   var crypt = $('#crypt'), floats = spots.map(function (s, i) {
     var el = document.createElement('i');
     el.style.cssText = 'left:' + s[0] + '%;top:' + s[1] + '%';
-    el.innerHTML = '<img src="' + (i % 2 ? 'mark.svg' : 'img/whole.svg') + '" alt="" style="width:' + s[2] + 'px;max-width:none;--o:' + s[3] + ';--r:' + s[4] + 'deg;--d:' + (6 + i) + 's">';
+    el.innerHTML = '<img src="' + (i % 3 === 1 ? 'mark.svg' : i % 3 === 2 ? 'img/wheel.svg' : 'img/roger.svg') + '" alt="" style="width:' + s[2] + 'px;max-width:none;--o:' + s[3] + ';--r:' + s[4] + 'deg;--d:' + (6 + i) + 's">';
     crypt.appendChild(el);
     return { el: el, k: s[5] };
   });
 
-  // Scroll: the blade across the top, and parallax
-  var blade = $('#blade'), queued = false;
+  // Scroll: the little ship's voyage, and parallax
+  var wake = $('#wake'), tiny = $('#tiny'), queued = false;
   function onScroll() {
     queued = false;
     var y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-    blade.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    var p = max > 0 ? Math.min(1, y / max) : 0;
+    wake.style.transform = 'scaleX(' + p + ')'; tiny.style.transform = 'translateX(' + p * (innerWidth - 40) + 'px) rotate(' + (calm ? 0 : Math.sin(y / 70) * 5) + 'deg)';
     if (!calm) floats.forEach(function (f) { var h = innerHeight * 1.5; f.el.style.transform = 'translateY(' + (-((y * f.k) % h)) + 'px)'; });
   }
   addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
-  // The eyes and the torch follow the mouse
-  var stage = $('#stage'), eyes = $$('.eye'), torch = $('#torch');
+  // The captain's sword and the torch follow the mouse
+  var head = $('#top'), ship = $('#ship'), arm = $('#arm'), torch = $('#torch');
   addEventListener('pointermove', function (e) {
     if (calm) return;
     torch.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
-    var b = stage.getBoundingClientRect(), dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height * .62);
-    var d = Math.hypot(dx, dy) || 1, m = Math.min(1, d / 300) * b.width * .042;
-    eyes.forEach(function (i) { i.style.transform = 'translate(' + dx / d * m + 'px,' + dy / d * m * .8 + 'px)'; });
+    var b = ship.getBoundingClientRect(), dx = e.clientX - (b.left + b.width * .215), dy = e.clientY - (b.top + b.height * .385);
+    // The raised blade points up and to the left; keep the arm within its reach.
+    var turn = (Math.atan2(dy, dx) + Math.PI / 2) * 180 / Math.PI + 22; if (turn > 180) turn -= 360;
+    arm.style.rotate = Math.max(-85, Math.min(24, turn)) + 'deg';
   }, { passive: true });
 
-  // The sword
-  var head = $('#top'), cv = $('#shards'), cx = cv.getContext('2d'), hitTimer, raf;
-  function stab() {
-    if (calm) return;
-    stage.classList.remove('play'); head.classList.remove('hit'); void stage.offsetWidth;
-    stage.classList.add('play');
+  // The sea, and smoke from the guns
+  var back = $('#seaback'), front = $('#sea'), bc = back.getContext('2d'), fc = front.getContext('2d'), puffs = [], fired = -9, seen = true, raf, W, H, dpr;
+  function fit() {
+    W = head.clientWidth; H = head.clientHeight; dpr = Math.min(devicePixelRatio || 1, 2);
+    [back, front].forEach(function (c) { c.width = W * dpr; c.height = H * dpr; });
   }
-  // Timed from when the sword really starts to move.
-  $('.sword').addEventListener('animationstart', function () {
-    clearTimeout(hitTimer);
-    hitTimer = setTimeout(function () { head.classList.add('hit'); burst(); }, 1110);
-  });
-  function burst() {
-    var H = head.getBoundingClientRect(), S = stage.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-    cv.width = H.width * dpr; cv.height = H.height * dpr;
-    var ox = S.left - H.left + S.width * .65, oy = S.top - H.top + S.height * .336, u = S.width / 520, t0 = performance.now(), bits = [];
-    for (var i = 0; i < 70; i++) {
-      var a = -Math.PI / 3 + (Math.random() - .5) * 4, v = (180 + Math.random() * 900) * u;
-      bits.push({ vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: (3 + Math.random() * 13) * u, w: (Math.random() - .5) * 20, c: 140 + Math.random() * 115 | 0, n: 3 + (Math.random() * 2 | 0) });
-    }
-    cancelAnimationFrame(raf);
-    (function draw(now) {
-      var t = Math.max(0, now - t0) / 1000, fade = Math.max(0, 1 - t / 1.9);
-      cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, H.width, H.height);
-      if (!fade) return;
-      var w = 1 - Math.pow(1 - Math.min(1, t / .8), 3);
-      if (w < 1) { cx.strokeStyle = 'rgba(255,255,255,' + .8 * (1 - w) + ')'; cx.lineWidth = 12 * (1 - w) + .5; cx.beginPath(); cx.arc(ox, oy, w * 900 * u, 0, 7); cx.stroke(); }
-      bits.forEach(function (b) {
-        var k = (1 - Math.exp(-2.4 * t)) / 2.4, x = ox + b.vx * k, y = oy + b.vy * k + 620 * u * t * t;
-        cx.fillStyle = 'rgba(' + b.c + ',' + b.c + ',' + b.c + ',' + fade + ')'; cx.beginPath();
-        for (var j = 0; j < b.n; j++) { var q = t * b.w + j * 6.283 / b.n, r = b.r * (j % 2 ? .55 : 1); cx.lineTo(x + Math.cos(q) * r, y + Math.sin(q) * r); }
-        cx.fill();
+  function wave(c, y, amp, len, shift, line, shade, fill) {
+    c.beginPath();
+    for (var x = -10; x <= W + 12; x += 7) { var a = x / len * 6.283 + shift, v = y + Math.sin(a) * amp + Math.sin(a * .43 + shift * .7) * amp * .45; x < 0 ? c.moveTo(x, v) : c.lineTo(x, v); }
+    c.strokeStyle = 'rgb(' + shade + ',' + shade + ',' + shade + ')'; c.lineWidth = line; c.lineJoin = 'round'; c.stroke();
+    c.lineTo(W + 20, H + 20); c.lineTo(-20, H + 20); c.closePath(); c.fillStyle = fill; c.fill();
+  }
+  function paint(now) {
+    var t = now / 1000, s = ship.offsetWidth, y = H - parseFloat(getComputedStyle(head).getPropertyValue('--sea'));
+    [bc, fc].forEach(function (c) { c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H); });
+    wave(bc, y - s * .07, s * .006, s * .17, -t * .8, 1.5, 70, '#141414');
+    wave(bc, y - s * .035, s * .010, s * .26, t * 1.1, 2.5, 115, '#101010');
+    // Smoke drifts between the ship and the sea.
+    var g = t - fired;
+    if (g < 2.4) {
+      var L = ship.offsetLeft, T = ship.offsetTop, k = s / 1200;
+      [459, 589, 719, 849].forEach(function (gx, i) {
+        var d = g - i * .05, x = L + gx * k, yy = T + 796 * k; if (d < 0) return;
+        puffs.forEach(function (p) {
+          var go = 1 - Math.exp(-d * 3.2), f = Math.max(0, 1 - d / 2), c = 160 + p.b * 60 | 0;
+          fc.fillStyle = 'rgba(' + c + ',' + c + ',' + c + ',' + .55 * f * f + ')'; fc.beginPath();
+          fc.arc(x + Math.cos(p.a + i) * 210 * p.r * go * k, yy + (Math.sin(p.a + i) * 100 * p.r + 60 - 90 * d * p.b) * go * k, (24 + 130 * go * p.b) * k, 0, 7); fc.fill();
+        });
+        if (d < .16) { fc.fillStyle = '#fff'; fc.beginPath(); for (var n = 0; n < 16; n++) { var r = (n % 2 ? 55 : 165) * k * (1 - d * 2), a = n * .3927 + i; fc.lineTo(x + Math.cos(a) * r, yy + Math.sin(a) * r); } fc.fill(); }
       });
-      raf = requestAnimationFrame(draw);
-    })(t0);
+    }
+    wave(fc, y, Math.max(6, s * .02), Math.max(150, s * .37), -t * 1.9, Math.max(4, s * .013), 255, '#0c0c0c');
+    wave(fc, y + 34, Math.max(5, s * .016), Math.max(130, s * .31), t * 1.5, 5, 165, '#070707');
+    wave(fc, y + 68, Math.max(4, s * .013), Math.max(140, s * .34), -t * 1.2, 4, 95, '#030303');
+    wave(fc, y + 98, 5, 170, t, 3, 48, '#000');
   }
-  stage.addEventListener('click', stab);
-  // Once the pictures are ready, so the first stab is never half drawn.
-  Promise.all($$('.stage img').map(function (i) { return i.decode ? i.decode().catch(function () {}) : 0; })).then(function () { setTimeout(stab, 350); });
+  function loop(now) { paint(now); raf = seen && !calm ? requestAnimationFrame(loop) : 0; }
+  function fire() {
+    if (calm) return;
+    puffs = []; for (var i = 0; i < 9; i++) puffs.push({ a: Math.random() * 6.28, r: Math.random(), b: .5 + Math.random() });
+    fired = performance.now() / 1000;
+    head.classList.remove('hit'); void head.offsetWidth; head.classList.add('hit');
+  }
+  fit(); loop(performance.now());
+  addEventListener('resize', function () { fit(); if (!raf) paint(performance.now()); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; if (seen && !raf) loop(performance.now()); }).observe(head);
+  ship.addEventListener('click', fire);
+  // A broadside to say hello, once the ship has sailed in.
+  ship.addEventListener('animationend', function (e) { if (e.animationName === 'sail') fire(); });
 
   // Which device is this?
   var ua = navigator.userAgent, os = null;
@@ -706,7 +730,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
   // Version, date and sizes from release.json (written by tool/publish.ps1)
   fetch('release.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (rel) {
     if (!rel || !rel.version) return;
-    $('#hero-ver').textContent = 'Adeth ' + rel.version.replace(/\.0$/, '') + ' is here';
+    $('#hero-ver').textContent = 'Pirate ' + rel.version.replace(/\.0$/, '') + ' is here';
     $('#relinfo').textContent = 'Latest version ' + rel.version + (rel.date ? ', released ' + rel.date : '') + '.';
     $('#foot-ver').textContent = 'Version ' + rel.version;
     $$('[data-size]').forEach(function (s) { var mb = (rel.sizesMB || {})[s.dataset.size]; if (mb) s.textContent = mb + ' MB'; });

@@ -1,28 +1,28 @@
 {
-    "name":  "Adeth",
-    "identifier":  "com.kavauralabs.adeth.source",
-    "sourceURL":  "https://adeth.kavauralabs.com/altstore.json",
+    "name":  "Pirate",
+    "identifier":  "com.kavauralabs.pirate.source",
+    "sourceURL":  "https://pirate.kavauralabs.com/altstore.json",
     "subtitle":  "Killer TV. Dead simple.",
-    "iconURL":  "https://adeth.kavauralabs.com/icon.png",
-    "website":  "https://adeth.kavauralabs.com",
+    "iconURL":  "https://pirate.kavauralabs.com/icon.png",
+    "website":  "https://pirate.kavauralabs.com",
     "tintColor":  "#FFFFFF",
     "apps":  [
                  {
-                     "name":  "Adeth",
-                     "bundleIdentifier":  "com.kavauralabs.adeth",
+                     "name":  "Pirate",
+                     "bundleIdentifier":  "com.kavauralabs.pirate",
                      "developerName":  "Kavaura Labs",
                      "subtitle":  "The black and white IPTV player",
-                     "iconURL":  "https://adeth.kavauralabs.com/icon.png",
+                     "iconURL":  "https://pirate.kavauralabs.com/icon.png",
                      "tintColor":  "#FFFFFF",
-                     "localizedDescription":  "Adeth turns your IPTV playlist (Xtream Codes or M3U) into live TV with a guide, films and series.",
+                     "localizedDescription":  "Pirate turns your IPTV playlist (Xtream Codes or M3U) into live TV with a guide, films and series.",
                      "category":  "entertainment",
                      "versions":  [
                                       {
-                                          "version":  "2.0.0",
+                                          "version":  "3.0.0",
                                           "date":  "2026-12-17",
-                                          "size":  15582221,
+                                          "size":  16573792,
                                           "minOSVersion":  "15.0",
-                                          "downloadURL":  "https://github.com/adeth0/adeth-site/releases/download/v2.0.0/Adeth-iOS.ipa"
+                                          "downloadURL":  "https://github.com/adeth0/pirate-site/releases/download/v3.0.0/Pirate-iOS.ipa"
                                       }
                                   ],
                      "appPermissions":  {
