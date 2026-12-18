@@ -153,6 +153,32 @@ header.hit .flash{animation:flash .5s ease-out}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .tab{font:inherit;font-weight:700;font-size:15px;color:var(--dim);background:var(--panel);border:1px solid var(--line);min-height:44px;padding:0 18px;cursor:pointer;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);transition:.2s}
 .tab:hover{color:#fff}.tab[aria-selected=true]{background:#fff;color:#000}
+.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.vids .big{grid-column:span 2;grid-row:span 2}
+@media(min-width:901px){.vids>:nth-child(6),.vids>:nth-child(7){grid-column:span 2}}
+.vcard{position:relative;display:block;width:100%;padding:0;font:inherit;color:inherit;text-align:left;background:var(--panel);border:1px solid var(--line);cursor:pointer;overflow:hidden;transition:transform .3s,border-color .3s;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.vcard:hover,.vcard:focus-visible{transform:translateY(-3px);border-color:var(--line2);outline:0}
+.vcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;filter:brightness(.8);transition:filter .3s}
+.vcard:hover img,.vcard:focus-visible img{filter:brightness(1)}
+.vcard .play{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.6);transition:transform .3s}
+.vids .big .play{width:56px;height:56px}
+.vcard .play::after{content:"";margin-left:4px;border-left:14px solid #000;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.vcard:hover .play{transform:scale(1.1)}
+.vcard .cap{display:flex;gap:14px;align-items:center;padding:14px 16px}.vcard .cap>span:nth-child(2){flex:1}
+.vcard b{font-size:16px}.vids .big b{font-size:22px}
+.vcard small{color:var(--faint);font-size:13px;white-space:nowrap}
+.vcard em{display:block;font-style:normal;color:var(--dim);font-size:13px;margin-top:2px}
+@media(max-width:900px){.vids{grid-template-columns:1fr 1fr}}@media(max-width:520px){.vids{grid-template-columns:1fr}.vids .big{grid-column:auto;grid-row:auto}}
+.watch{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font:inherit;font-weight:700;font-size:15px;color:#000;background:#fff;border:0;min-height:42px;padding:0 18px 0 14px;cursor:pointer;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
+.watch::before{content:"";border-left:12px solid #000;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.watch span{font-weight:500;color:#555}
+#player{width:min(1180px,94vw);max-height:94vh;padding:0;border:1px solid var(--line2);background:#000;color:var(--text)}
+#player::backdrop{background:rgba(0,0,0,.86)}
+#player video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#player .bar{display:flex;align-items:center;gap:16px;padding:12px 16px}
+#player .bar b{font-size:17px;margin-right:auto}
+#player button{font:inherit;font-weight:700;color:#fff;background:none;border:1px solid var(--line2);min-height:40px;padding:0 16px;cursor:pointer}
+#player button:hover{background:#fff;color:#000}
 .panel{display:none;background:var(--panel);border:1px solid var(--line);padding:34px;max-width:900px}
 .panel.on{display:block;animation:rise .4s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
@@ -206,6 +232,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     <div class="links">
       <a href="#features">Features</a>
       <a href="#downloads">Download</a>
+      <a href="#videos">Videos</a>
       <a href="#install">Install</a>
       <a href="#guide">User guide</a>
       <a href="#faq">FAQ</a>
@@ -345,6 +372,29 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     </div>
   </div>
 </section>
+<section id="videos">
+  <div class="wrap">
+    <div class="head r">
+      <h2>Watch how it's done</h2>
+      <p class="sub">Short video guides for every device, from download to watching. Pick yours, or start with adding your playlist.</p>
+    </div>
+    <div class="vids r">
+      <button class="vcard big" data-video="setup" data-title="Add your playlist"><img src="videos/setup.webp" alt="" loading="lazy" width="1280" height="720"><span class="cap"><span class="play"></span><span><b>Add your playlist</b><em>Any device</em></span><small>1:20</small></span></button>
+      <button class="vcard" data-video="firetv" data-title="Fire TV"><img src="videos/firetv.webp" alt="" loading="lazy" width="1280" height="720"><span class="cap"><span class="play"></span><span><b>Fire TV</b><em>Stick, 4K and Cube</em></span><small>1:38</small></span></button>
+      <button class="vcard" data-video="androidtv" data-title="Android TV &amp; Google TV"><img src="videos/androidtv.webp" alt="" loading="lazy" width="1280" height="720"><span class="cap"><span class="play"></span><span><b>Android TV &amp; Google TV</b><em>TCL, Sony, Shield and more</em></span><small>1:34</small></span></button>
+      <button class="vcard" data-video="android" data-title="Android phone &amp; tablet"><img src="videos/android.webp" alt="" loading="lazy" width="1280" height="720"><span class="cap"><span class="play"></span><span><b>Android phone &amp; tablet</b><em>Android 7 or later</em></span><small>0:53</small></span></button>
+      <button class="vcard" data-video="windows" data-title="Windows"><img src="videos/windows.webp" alt="" loading="lazy" width="1280" height="720"><span class="cap"><span class="play"></span><span><b>Windows</b><em>Windows 10 and 11</em></span><small>0:55</small></span></button>
+      <button class="vcard" data-video="mac" data-title="Mac"><img src="videos/mac.webp" alt="" loading="lazy" width="1280" height="720"><span class="cap"><span class="play"></span><span><b>Mac</b><em>macOS 10.15 or later</em></span><small>0:46</small></span></button>
+      <button class="vcard" data-video="ios" data-title="iPhone &amp; iPad"><img src="videos/ios.webp" alt="" loading="lazy" width="1280" height="720"><span class="cap"><span class="play"></span><span><b>iPhone &amp; iPad</b><em>With Sideloadly</em></span><small>1:06</small></span></button>
+    </div>
+  </div>
+</section>
+
+<dialog id="player" aria-label="Video guide">
+  <video controls playsinline preload="none"></video>
+  <div class="bar"><b></b><button type="button" data-close>Close</button></div>
+</dialog>
+
 <section id="install">
   <div class="wrap">
     <div class="head r">
@@ -365,6 +415,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     <div class="panel on r" data-panel="firetv">
       <h3>Fire TV Stick &amp; Fire TV Cube</h3>
       <p class="sub">Takes about two minutes.</p>
+      <button class="watch" data-video="firetv" data-title="Fire TV">Watch the video <span>1:38</span></button>
       <ol>
         <li>On the Fire TV home screen, search for <b>Downloader</b> (orange icon, by AFTVnews) and install it.</li>
         <li>Go to <b>Settings → My Fire TV → Developer options → Install unknown apps</b> and turn it <b>ON</b> for Downloader.<br><span>Can't see Developer options? Go to Settings → My Fire TV → About and press OK on your device name 7 times.</span></li>
@@ -377,6 +428,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     <div class="panel" data-panel="androidtv">
       <h3>Android TV &amp; Google TV</h3>
       <p class="sub">Works on Chromecast with Google TV, Nvidia Shield, Sony, Philips and TCL TVs and most Android boxes.</p>
+      <button class="watch" data-video="androidtv" data-title="Android TV &amp; Google TV">Watch the video <span>1:34</span></button>
       <ol>
         <li>Install <b>Downloader</b> by AFTVnews from the Google Play Store on the TV.</li>
         <li>Turn on developer mode: <b>Settings → System → About</b>, then press OK on <b>Android TV OS build</b> 7 times.</li>
@@ -398,6 +450,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
 
     <div class="panel" data-panel="android">
       <h3>Android phone &amp; tablet</h3>
+      <button class="watch" data-video="android" data-title="Android phone &amp; tablet">Watch the video <span>0:53</span></button>
       <ol>
         <li>Open this page on your phone and tap <b>Download APK</b>.</li>
         <li>Open the download. If asked, allow your browser to <b>install unknown apps</b>, then go back.</li>
@@ -408,6 +461,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
 
     <div class="panel" data-panel="windows">
       <h3>Windows 10 &amp; 11</h3>
+      <button class="watch" data-video="windows" data-title="Windows">Watch the video <span>0:55</span></button>
       <ol>
         <li>Download <code>Pirate-Windows.zip</code> and open it.</li>
         <li>Choose <b>Extract all</b> and pick a folder, for example <code>Documents\Pirate</code>.</li>
@@ -418,6 +472,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
 
     <div class="panel" data-panel="mac">
       <h3>Mac</h3>
+      <button class="watch" data-video="mac" data-title="Mac">Watch the video <span>0:46</span></button>
       <ol>
         <li>Download <code>Pirate-macOS.zip</code>. Safari unzips it automatically; otherwise double-click it.</li>
         <li>Drag <b>Pirate</b> into your <b>Applications</b> folder.</li>
@@ -429,6 +484,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     <div class="panel" data-panel="ios">
       <h3>iPhone &amp; iPad</h3>
       <p class="sub">Pirate isn't on the App Store, so you install it with your own free Apple ID using one of these tools. Needs iOS 15 or later.</p>
+      <button class="watch" data-video="ios" data-title="iPhone &amp; iPad">Watch the video <span>1:06</span></button>
       <div class="note warn"><b>Seeing "no provisioning profile"?</b> That happens when the IPA is opened straight on the iPhone (an "IPA installer" app or website, Files, 3uTools "Install IPA", iTunes or Apple Configurator). iPhones only run apps signed by Apple for that device, so the IPA has to be signed with <b>your Apple ID</b> first. Sideloadly, AltStore and SideStore below do that for you, and then it installs normally.</div>
       <div class="sub" style="margin:0 0 6px"><b style="color:var(--text)">Option 1: Sideloadly (easiest, uses a Windows PC or Mac)</b></div>
       <ol>
@@ -474,6 +530,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     <div class="panel on r" data-panel="g-start">
       <h3>Add a playlist</h3>
       <p class="sub">You need the login or link your IPTV provider gave you.</p>
+      <button class="watch" data-video="setup" data-title="Add your playlist">Watch the video <span>1:20</span></button>
       <ol>
         <li>Open Pirate. The first time, it asks for your playlist straight away. Later it's under <b>Settings → Add playlist</b>.</li>
         <li>Choose <b>Xtream Codes</b> if you have a server address, username and password. Choose <b>M3U playlist</b> if you have a link.</li>
@@ -717,6 +774,24 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     main.classList.add('primary');
     $('span', hero).textContent = 'Download for ' + { tv: 'your TV', android: 'Android', windows: 'Windows', mac: 'Mac', ios: 'iPhone' }[os];
     if (os !== 'ios') hero.href = main.href; else hero.href = '#install';
+  }
+
+  // Video guides play in a pop-up player
+  var player = $('#player');
+  if (player && player.showModal) {
+    var vid = $('video', player);
+    $$('[data-video]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        vid.poster = 'videos/' + b.dataset.video + '.webp';
+        vid.src = 'videos/' + b.dataset.video + '.mp4';
+        $('.bar b', player).textContent = b.dataset.title;
+        player.showModal();
+        vid.play().catch(function () {});
+      });
+    });
+    player.addEventListener('close', function () { vid.pause(); vid.src = ''; });
+    $('[data-close]', player).addEventListener('click', function () { player.close(); });
+    player.addEventListener('click', function (e) { if (e.target === player) player.close(); });
   }
 
   // Tabs, one set per section
