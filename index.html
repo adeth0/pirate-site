@@ -155,7 +155,7 @@ header.hit .flash{animation:flash .5s ease-out}
 .tab:hover{color:#fff}.tab[aria-selected=true]{background:#fff;color:#000}
 .vids{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .vids .big{grid-column:span 2;grid-row:span 2}
-@media(min-width:901px){.vids>:nth-child(6),.vids>:nth-child(7){grid-column:span 2}}
+.vids .wide{grid-column:span 2}@media(max-width:520px){.vids .wide{grid-column:auto}}
 .vcard{position:relative;display:block;width:100%;padding:0;font:inherit;color:inherit;text-align:left;background:var(--panel);border:1px solid var(--line);cursor:pointer;overflow:hidden;transition:transform .3s,border-color .3s;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
 .vcard:hover,.vcard:focus-visible{transform:translateY(-3px);border-color:var(--line2);outline:0}
 .vcard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;filter:brightness(.8);transition:filter .3s}
@@ -179,6 +179,44 @@ header.hit .flash{animation:flash .5s ease-out}
 #player .bar b{font-size:17px;margin-right:auto}
 #player button{font:inherit;font-weight:700;color:#fff;background:none;border:1px solid var(--line2);min-height:40px;padding:0 16px;cursor:pointer}
 #player button:hover{background:#fff;color:#000}
+/* New in 3.2 */
+.timeline{position:relative;max-width:900px;margin:0 0 46px;padding:26px 26px 22px;background:var(--panel);border:1px solid var(--line);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.tl-top{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.tl-tag{font-size:12px;letter-spacing:1.3px;padding:4px 9px;border:2px solid #fff;border-radius:6px;min-width:112px;text-align:center}
+.tl-tag::after{content:"LIVE";animation:tltag 12s infinite}
+.tl-track{position:relative;height:8px;margin:26px 0 10px;border-radius:4px;background:#2a2a2a}
+.tl-kept{position:absolute;left:8%;top:-6px;bottom:-6px;border:2px dashed #8a8a8a;border-radius:8px;animation:tlkept 12s infinite linear}
+.tl-head{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;box-shadow:0 0 20px rgba(255,255,255,.6);animation:tlhead 12s infinite ease-in-out}
+.tl-live{position:absolute;top:-30px;font-size:12px;font-weight:800;letter-spacing:1px;color:#000;background:#fff;padding:2px 7px;animation:tllive 12s infinite linear}
+.tl-labels{display:flex;justify-content:space-between;color:var(--faint);font-size:13px}
+.tl-say{position:relative;margin-top:14px;color:var(--dim);font-size:15px;min-height:1.6em}
+.tl-say span{position:absolute;opacity:0;animation:tlsay 12s infinite}
+.tl-say span:nth-child(2){animation-delay:3s}.tl-say span:nth-child(3){animation-delay:6s}.tl-say span:nth-child(4){animation-delay:9s}
+@keyframes tlkept{0%{width:30%}100%{width:62%}}
+@keyframes tllive{0%{left:calc(38% - 20px)}100%{left:calc(70% - 20px)}}
+@keyframes tlhead{0%,20%{left:38%}25%,45%{left:46%}55%,70%{left:22%}80%,100%{left:70%}}
+@keyframes tltag{0%,24%{content:"LIVE"}25%,45%{content:"0:45 BEHIND"}55%,72%{content:"4:10 BEHIND"}80%,100%{content:"LIVE"}}
+@keyframes tlsay{0%{opacity:0}3%,22%{opacity:1}25%,100%{opacity:0}}
+.newgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.newgrid div{background:var(--panel);border:1px solid var(--line);padding:22px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.newgrid h3{font-size:19px;margin:0 0 6px}.newgrid p{margin:0;color:var(--dim);font-size:15px}
+.newgrid em{display:inline-block;font-style:normal;font-size:12px;font-weight:800;letter-spacing:1px;color:#000;background:#fff;padding:2px 8px;margin-bottom:10px}
+@media(max-width:860px){.newgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.newgrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tl-kept,.tl-head,.tl-live,.tl-tag::after,.tl-say span{animation:none}.tl-say span:first-child{opacity:1;position:static}}
+/* Remote */
+.remotewrap{display:flex;gap:34px;align-items:center;margin:22px 0 26px;flex-wrap:wrap}
+.remote{width:190px;padding:22px 18px 26px;border-radius:60px;background:linear-gradient(#202020,#111);border:1px solid var(--line2);box-shadow:0 20px 50px rgba(0,0,0,.6);display:grid;gap:14px;justify-items:center}
+.remote button{font:inherit;color:#fff;background:#2c2c2c;border:1px solid #444;cursor:pointer;transition:.15s}
+.remote button:hover,.remote button:focus-visible,.remote button.on{background:#fff;color:#000;outline:0}
+.dpad{position:relative;width:150px;height:150px;border-radius:50%;background:#1a1a1a;border:1px solid #3a3a3a}
+.dpad button{position:absolute;width:46px;height:46px;border-radius:50%;font-size:15px}
+.dpad .u{left:52px;top:4px}.dpad .d{left:52px;bottom:4px}.dpad .l{left:4px;top:52px}.dpad .r{right:4px;top:52px}
+.dpad .ok{left:39px;top:39px;width:72px;height:72px;font-weight:900}
+.rrow{display:flex;gap:10px}.rrow button{width:46px;height:40px;border-radius:12px;font-size:14px;font-weight:800}
+.rnum{display:grid;grid-template-columns:repeat(3,40px);gap:8px}.rnum button{height:32px;border-radius:9px;font-size:13px}
+.rsay{flex:1;min-width:240px;max-width:460px}
+.rsay b{display:block;font-size:22px;margin-bottom:8px}
+.rsay p{margin:0;color:var(--dim)}
 .panel{display:none;background:var(--panel);border:1px solid var(--line);padding:34px;max-width:900px}
 .panel.on{display:block;animation:rise .4s}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
@@ -232,6 +270,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     <div class="links">
       <a href="#features">Features</a>
       <a href="#downloads">Download</a>
+      <a href="#new">New</a>
       <a href="#videos">Videos</a>
       <a href="#install">Install</a>
       <a href="#guide">User guide</a>
@@ -301,6 +340,31 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     </div>
   </div>
 </section>
+<section id="new">
+  <div class="wrap">
+    <div class="head r">
+      <span class="eyebrow"><b>New</b>Pirate 3.2</span>
+      <h2>Skip on live TV</h2>
+      <p class="sub">Some "live" channels are really recordings on a loop. Now you can pause, rewind and skip on any channel, start programmes over where your provider records them, and jump to the on-demand copy.</p>
+    </div>
+    <div class="timeline r" aria-label="Pause, rewind, then back to live">
+      <div class="tl-top"><span class="tl-tag" aria-hidden="true"></span>101&nbsp; Harbour Lights TV</div>
+      <div class="tl-track" aria-hidden="true"><span class="tl-kept"></span><span class="tl-live">LIVE</span><span class="tl-head"></span></div>
+      <div class="tl-labels" aria-hidden="true"><span>What Pirate keeps to rewind into</span><span>Not broadcast yet</span></div>
+      <div class="tl-say"><span>Watching live.</span><span>Pause: the channel keeps coming in.</span><span>Rewind 10 seconds at a time, as far as you've watched.</span><span>Skip ahead 30 seconds, or straight back to live.</span></div>
+    </div>
+    <div class="newgrid r">
+      <div><em>LIVE TV</em><h3>Pause and rewind</h3><p>Play/Pause and Rewind on your remote now work on every channel. Pirate keeps about 10 minutes on a TV and half an hour on a computer.</p></div>
+      <div><em>LIVE TV</em><h3>Skip ahead to live</h3><p>Fast forward 30 seconds at a time, or choose Live to catch up in one go.</p></div>
+      <div><em>CATCH UP</em><h3>Start over</h3><p>Joined late? On channels your provider records, start the programme from the beginning and skip anywhere in it.</p></div>
+      <div><em>CATCH UP</em><h3>Watch earlier</h3><p>Choose Earlier to pick from what was on before, as many days back as your provider keeps. The guide marks these channels.</p></div>
+      <div><em>ON DEMAND</em><h3>Found in your library</h3><p>If what's on is also in your films or series, On demand opens it there. Handy for channels that loop a series.</p></div>
+      <div><em>SERIES</em><h3>Next episode countdown</h3><p>The next episode starts by itself after a 15-second countdown. Play it now, or cancel.</p></div>
+    </div>
+    <button class="watch r" data-video="skip" data-title="Skip on live TV">Watch how it works <span>1:26</span></button>
+  </div>
+</section>
+
 <section id="downloads">
   <div class="wrap">
     <div class="head r">
@@ -386,6 +450,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <button class="vcard" data-video="windows" data-title="Windows"><img src="videos/windows.webp" alt="" loading="lazy" width="1280" height="720"><span class="cap"><span class="play"></span><span><b>Windows</b><em>Windows 10 and 11</em></span><small>0:55</small></span></button>
       <button class="vcard" data-video="mac" data-title="Mac"><img src="videos/mac.webp" alt="" loading="lazy" width="1280" height="720"><span class="cap"><span class="play"></span><span><b>Mac</b><em>macOS 10.15 or later</em></span><small>0:46</small></span></button>
       <button class="vcard" data-video="ios" data-title="iPhone &amp; iPad"><img src="videos/ios.webp" alt="" loading="lazy" width="1280" height="720"><span class="cap"><span class="play"></span><span><b>iPhone &amp; iPad</b><em>With Sideloadly</em></span><small>1:06</small></span></button>
+      <button class="vcard wide" data-video="skip" data-title="Skip on live TV"><img src="videos/skip.webp" alt="" loading="lazy" width="1280" height="720"><span class="cap"><span class="play"></span><span><b>Skip on live TV</b><em>New in 3.2: pause, rewind, start over</em></span><small>1:26</small></span></button>
     </div>
   </div>
 </section>
@@ -596,13 +661,39 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
 
     <div class="panel" data-panel="g-keys">
       <h3>Remote and keyboard</h3>
+      <div class="remotewrap">
+        <div class="remote" role="group" aria-label="TV remote: choose a button to see what it does">
+          <div class="dpad">
+            <button class="u" data-say="Up|Next channel up while watching live TV. In menus, moves up.">▲</button>
+            <button class="l" data-say="Left|On live TV, opens the channel list without stopping what's on. In films, series and catch-up, goes back 10 seconds.">◀</button>
+            <button class="ok" data-say="OK|Shows the controls. Press again to move onto the buttons: Pause, 10s, 30s, Live, Start over, Earlier and more.">OK</button>
+            <button class="r" data-say="Right|On live TV, goes to the controls. In films, series and catch-up, skips 30 seconds.">▶</button>
+            <button class="d" data-say="Down|Next channel down while watching live TV. In menus, moves down.">▼</button>
+          </div>
+          <div class="rrow">
+            <button data-say="Back|Hides the controls, then leaves the video. A countdown to the next episode is cancelled first.">↩</button>
+            <button data-say="Home|Goes to the home screen. Inside Pirate, the Home button at the top does the same.">⌂</button>
+            <button data-say="Menu|In the app list on Fire TV, lets you move Pirate to the front of your home screen.">☰</button>
+          </div>
+          <div class="rrow">
+            <button data-say="Rewind|Back 10 seconds. Works on live TV too, as far back as you've watched the channel.">◀◀</button>
+            <button data-say="Play/Pause|Pauses and plays. Pausing live TV keeps the channel coming in, so you carry on where you stopped.">▶❚</button>
+            <button data-say="Fast forward|Ahead 30 seconds. On live TV it stops at the live moment; choose Live to jump there in one go.">▶▶</button>
+          </div>
+          <div class="rnum"><button data-say="1|Type a channel number to jump straight to it.">1</button><button data-say="2|Type a channel number to jump straight to it.">2</button><button data-say="3|Type a channel number to jump straight to it.">3</button><button data-say="4|Type a channel number to jump straight to it.">4</button><button data-say="5|Type a channel number to jump straight to it.">5</button><button data-say="6|Type a channel number to jump straight to it.">6</button><button data-say="7|Type a channel number to jump straight to it.">7</button><button data-say="8|Type a channel number to jump straight to it.">8</button><button data-say="9|Type a channel number to jump straight to it.">9</button><span></span><button data-say="0|Type a channel number to jump straight to it.">0</button></div>
+        </div>
+        <div class="rsay" aria-live="polite"><b>Choose a button</b><p>See what each button on your remote does while you watch.</p></div>
+      </div>
       <table class="keys">
         <tr><th>To do this</th><th>TV remote</th><th>Keyboard</th></tr>
         <tr><td>Change channel</td><td><kbd>▲</kbd> <kbd>▼</kbd></td><td><kbd>↑</kbd> <kbd>↓</kbd></td></tr>
         <tr><td>Channel list</td><td><kbd>◀</kbd></td><td><kbd>C</kbd></td></tr>
         <tr><td>Show the controls</td><td><kbd>OK</kbd></td><td><kbd>Enter</kbd> or move the mouse</td></tr>
-        <tr><td>Back 10 / forward 30 seconds</td><td><kbd>◀</kbd> <kbd>▶</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
-        <tr><td>Pause</td><td><kbd>⏯</kbd></td><td><kbd>Space</kbd></td></tr>
+        <tr><td>Back 10 / forward 30 seconds (films, series, catch-up)</td><td><kbd>◀</kbd> <kbd>▶</kbd></td><td><kbd>←</kbd> <kbd>→</kbd></td></tr>
+        <tr><td>Rewind / skip ahead, live TV too</td><td><kbd>◀◀</kbd> <kbd>▶▶</kbd></td><td><kbd>J</kbd> <kbd>L</kbd></td></tr>
+        <tr><td>Pause, live TV too</td><td><kbd>▶❚</kbd></td><td><kbd>Space</kbd> or <kbd>K</kbd></td></tr>
+        <tr><td>Back to live</td><td>Live on screen</td><td><kbd>N</kbd></td></tr>
+        <tr><td>Start a programme over</td><td>Start over on screen</td><td>–</td></tr>
         <tr><td>Jump to a channel</td><td><kbd>0–9</kbd></td><td><kbd>0–9</kbd></td></tr>
         <tr><td>Leave the video</td><td><kbd>Back</kbd></td><td><kbd>Esc</kbd></td></tr>
         <tr><td>Home screen</td><td>Home on screen</td><td><kbd>Home</kbd></td></tr>
@@ -636,6 +727,7 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
       <details><summary>It's called Pirate. Does it come with free channels?</summary><p>No. The name and the skulls are just for fun. Pirate is a player, like a TV without an aerial: it shows the playlist you add and nothing else. Use it only with playlists you're entitled to watch.</p></details>
       <details><summary>Does Pirate come with channels?</summary><p>No. Pirate is a player: it plays the playlist you get from your own IPTV provider. Use it only with services you're entitled to watch.</p></details>
       <details><summary>What do I need from my provider?</summary><p>Either an <b>Xtream Codes</b> login (server address, username and password) or an <b>M3U playlist link</b>. If you're given an M3U link containing a username and password, Pirate upgrades it to a full login automatically, so you also get movies, series and the TV guide.</p></details>
+      <details><summary>Can I rewind or skip on live TV?</summary><p>Yes, since Pirate 3.2. Use <b>Play/Pause</b>, <b>Rewind</b> and <b>Fast forward</b> on your remote, or the buttons on screen. You can go back as far as you've watched the channel, and skip forward up to the live moment, but not past it: that hasn't been broadcast yet. If your provider records a channel (the TV guide says "Catch up"), choose <b>Start over</b> or <b>Earlier</b> to watch a programme from the beginning and skip anywhere in it. If the programme is also in your films or series, <b>On demand</b> opens it there.</p></details>
       <details><summary>Is Pirate free?</summary><p>Yes. Pirate has no subscriptions, accounts or adverts.</p></details>
       <details><summary>Where does the TV guide come from?</summary><p>For Xtream Codes logins, Pirate uses your provider's own guide. For M3U playlists, it uses the guide link in the playlist, or one you add in the settings.</p></details>
       <details><summary>How do I update Pirate?</summary><p>Install the new version the same way you installed the first one: on a Fire TV, open Downloader and enter <span class="inl">pirate.kavauralabs.com/apk</span> again. Your playlists, favourites and history are kept.</p></details>
@@ -776,6 +868,21 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     if (os !== 'ios') hero.href = main.href; else hero.href = '#install';
   }
 
+  // The remote in the user guide says what each button does
+  var say = $('.rsay');
+  if (say) $$('.remote [data-say]').forEach(function (b) {
+    var show = function () {
+      $$('.remote .on').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      var t = b.dataset.say.split('|');
+      $('b', say).textContent = t[0];
+      $('p', say).textContent = t[1];
+    };
+    b.addEventListener('click', show);
+    b.addEventListener('focus', show);
+    b.addEventListener('mouseenter', show);
+  });
+
   // Video guides play in a pop-up player
   var player = $('#player');
   if (player && player.showModal) {
@@ -812,7 +919,13 @@ footer .wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}footer 
     $('#foot-ver').textContent = 'Version ' + rel.version;
     $$('[data-size]').forEach(function (s) { var mb = (rel.sizesMB || {})[s.dataset.size]; if (mb) s.textContent = mb + ' MB'; });
     var have = rel.files || [];
-    $$('[data-file]').forEach(function (a) { if (have.length && have.indexOf(a.dataset.file) < 0) { a.classList.add('off'); a.lastChild.textContent = 'Coming soon'; } });
+    var kept = rel.carried || {};
+    $$('[data-file]').forEach(function (a) {
+      var f = a.dataset.file, t = kept[f];
+      // A platform still on an earlier version: link to that release's file and say which version it is.
+      if (t) { a.href = 'https://github.com/adeth0/pirate-site/releases/download/' + t + '/' + f; a.lastChild.textContent += ' (' + t.replace(/^v/, '') + ')'; }
+      else if (have.length && have.indexOf(f) < 0) { a.classList.add('off'); a.lastChild.textContent = 'Coming soon'; }
+    });
   }).catch(function () {});
 
   // Reveal on scroll
